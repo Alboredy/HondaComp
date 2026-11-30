@@ -1,0 +1,363 @@
+{
+  "sourceDocument": "Non_WA_Media/التسلسل الزمني.pdf",
+  "sourceNote": "Milestones are the complaint's account, not established findings. Evidence links describe content/date overlap and are navigation aids, not findings of fault.",
+  "dateFieldSpec": {
+    "type": "date",
+    "valueFormat": "YYYY-MM-DD",
+    "displayFormat": "DD/MM/YYYY",
+    "note": "JSON dates are represented as typed date objects; the machine value is ISO calendar date and the display value is DD/MM/YYYY. No timezone is inferred for date-only values."
+  },
+  "timelineNotes": [
+    "The complaint's opening refers to events in August and September 2026, while its first advertisement sub-entry is dated 13 July 2026 and its introductory range says August–September. Dates are preserved as written.",
+    "The timeline document is the chronology source, not an independent evidence item.",
+    "A registration-card expiry date is described inconsistently in the evidence reviews (08/07/2027 versus 01/07/2027). The source image should be rechecked before relying on that detail.",
+    "The repository contains a 1-byte file named ‘WhatsApp Chat with +20 10 00769777’ without an extension; its purpose is unclear and it is not treated as readable evidence."
+  ],
+  "milestones": [
+    {
+      "id": "m1",
+      "date": {"type": "date", "value": "2026-07-13", "display": "13/07/2026"},
+      "additionalDates": [{"type": "date", "value": "2026-09-15", "display": "15/09/2026", "role": "second listing"}],
+      "dateEnd": null,
+      "datePrecision": "multiple explicit dates; first date used for ordering",
+      "dateDetail": "The complaint dates the first listing 13 July 2026 and the second 15 September 2026, but its section introduction says the ads were posted during August–September 2026. This conflict is retained; the timeline sorts this combined entry by the earliest explicit sub-entry date, 13 July.",
+      "titleAr": "أولاً: عرض البيع والادعاءات والمعاينة النظرية — نشر إعلانين على Facebook Marketplace",
+      "title": "Sale offer, claims, and preliminary inspection — two Facebook Marketplace listings",
+      "summary": "The complaint says the seller advertised a 2009 Honda Shadow Aero as like new, with a year of valid registration and recent full maintenance, then reiterated its near-new condition and advertised accessories in a second listing.",
+      "citation": "Complaint PDF, p. 1 — «مش هتصرف جنيه زيادة»; «الحالة كالجديدة تماماً». The date phrases conflict within the complaint and are retained as stated."
+    },
+    {
+      "id": "m2",
+      "date": {"type": "date", "value": "2026-09-15", "display": "15/09/2026"},
+      "additionalDates": [],
+      "dateEnd": null,
+      "datePrecision": "day stated; no time stated",
+      "dateDetail": "The complaint states 15 September 2026 and says the parties agreed to meet the following day. It gives no time for this contact.",
+      "titleAr": "تم التواصل هاتفياً والاتفاق على اللقاء في اليوم التالي",
+      "title": "Telephone contact and arrangement to meet the following day",
+      "summary": "The complaint says the complainant contacted the seller and arranged to meet the next day near the Chillout gas station at Nakheel, in front of Circle K, to inspect the motorcycle.",
+      "citation": "Complaint PDF, p. 1 — «واتُفق على اللقاء في اليوم التالي»."
+    },
+    {
+      "id": "m3",
+      "date": {"type": "date", "value": "2026-09-16", "display": "16/09/2026"},
+      "additionalDates": [],
+      "dateEnd": null,
+      "datePrecision": "day stated; no time stated",
+      "dateDetail": "The complaint dates the initial visual inspection to 16 September 2026; no time is stated.",
+      "titleAr": "المعاينة المبدئية الظاهرية",
+      "title": "Initial visual inspection",
+      "summary": "The complaint recounts that the advertised windshield was absent and the seller said he would provide it at sale. It also says the seller represented that the motorcycle’s license was valid and registered in a relative’s name.",
+      "citation": "Complaint PDF, p. 1 — «عدم وجود الزجاج الأمامي الموضح بالإعلانات والصور»."
+    },
+    {
+      "id": "m4",
+      "date": {"type": "date", "value": "2026-09-21", "display": "21/09/2026"},
+      "additionalDates": [],
+      "dateEnd": null,
+      "timeStamp": {"value": "22:00", "display": "about 22:00", "precision": "approximate"},
+      "datePrecision": "day stated; approximate time for deposit",
+      "dateDetail": "The complaint dates the price agreement and deposit to 21 September 2026 and places the deposit at about 10 p.m. The time is approximate; no exact minute is stated.",
+      "titleAr": "ثانياً: الاتفاق على السعر وسداد العربون",
+      "title": "Price agreement and deposit payment",
+      "summary": "The complaint says the parties agreed on EGP 260,000. At about 10 p.m. at a gas station, it says the complainant paid an EGP 10,000 deposit after the seller requested it to secure the motorcycle pending specialist inspection; the balance was to be paid on completion.",
+      "citation": "Complaint PDF, p. 1 — «تم الاتفاق على تحديد السعر الإجمالي مبلغ 260,000 جنيه مصري»."
+    },
+    {
+      "id": "m5",
+      "date": {"type": "date", "value": "2026-09-22", "display": "22/09/2026"},
+      "additionalDates": [],
+      "dateEnd": {"type": "date", "value": "2026-09-25", "display": "25/09/2026"},
+      "datePrecision": "range; first date used for ordering",
+      "dateDetail": "The complaint describes postponements during 22–25 September 2026. It mentions proposed and shifted appointments but does not assign a precise time to each contact; the entry is ordered by the range start, 22 September.",
+      "titleAr": "ثالثاً: المماطلة والتسويف في إجراء الفحص الفني",
+      "title": "Delays and postponements in arranging the technical inspection",
+      "summary": "The complaint says the seller agreed to bring the motorcycle to an approved inspection center but repeatedly delayed the appointment, with several proposed dates and a later rescheduling.",
+      "citation": "Complaint PDF, p. 2 — «ظل يماطل ويؤجل المواعيد»."
+    },
+    {
+      "id": "m6",
+      "date": {"type": "date", "value": "2026-09-26", "display": "26/09/2026"},
+      "additionalDates": [],
+      "dateEnd": null,
+      "datePrecision": "day stated; no time stated",
+      "dateDetail": "The complaint dates the technical inspection and accessory discussion to 26 September 2026; no time is stated.",
+      "titleAr": "رابعاً: كشف العيوب الفنية والتدليس في الكماليات",
+      "title": "Discovery of technical defects and accessory issues",
+      "summary": "The complaint says a workshop inspection identified significant maintenance defects, including an alleged broken front fork and inability to fit the promised rear backrest. It recounts discussion of accessories and a proposal for the seller to bear repair costs.",
+      "citation": "Complaint PDF, p. 2 — «ظهرت بها عيوب صيانة جوهرية تخالف كلياً ما تم الترويج له»; «كسر الشوكة الأمامي وعدم صلاحية تركيبه»."
+    },
+    {
+      "id": "m7",
+      "date": {"type": "date", "value": "2026-09-27", "display": "27/09/2026"},
+      "additionalDates": [],
+      "dateEnd": null,
+      "datePrecision": "day stated; no time stated",
+      "dateDetail": "The complaint dates the decision not to complete the purchase and the request to return the deposit to 27 September 2026; no time is stated.",
+      "titleAr": "طلب رد العربون ورفض إتمام الشراء",
+      "title": "Decision not to complete the purchase and request to return the deposit",
+      "summary": "The complaint lists transfer-procedure concerns, inspection findings, expected brake/tire/oil maintenance costs, lack of an official receipt, and advertised-accessory issues as reasons for declining to proceed and requesting the EGP 10,000 deposit back. It also alleges the seller attempted to flee during a public-road test.",
+      "citation": "Complaint PDF, pp. 2–3 — «طالبت برد مبلغ العربون ورفض (10,000 جنيه مصري)»; p. 3 «هرب المشكو في حقه»."
+    },
+    {
+      "id": "m8",
+      "date": {"type": "date", "value": "2026-09-28", "display": "28/09/2026"},
+      "additionalDates": [],
+      "dateEnd": null,
+      "datePrecision": "open-ended period; start date stated",
+      "dateDetail": "The complaint says the continuing contact occurred from 28 September 2026 until ‘the present’ in the document. The document’s filing date/end date is not specified, so this milestone remains open-ended.",
+      "titleAr": "خامساً: التعنت ورفض رد المبلغ",
+      "title": "Continuing dispute about return of the money",
+      "summary": "The complaint says the seller did not return the deposit after the complainant declined to complete the transaction, and that later contact to settle the matter did not resolve it.",
+      "citation": "Complaint PDF, p. 3 — «رفض رد المبلغ»; «استمرت في التشويش والمماطلة»."
+    }
+  ],
+  "items": [
+    {
+      "id": "u1",
+      "type": "image",
+      "label": "Handwritten motorcycle inspection sheet",
+      "status": "probable",
+      "files": ["Non_WA_Media/20260927_222958(1).jpg"],
+      "summary": "Image of a handwritten Arabic motorcycle inspection sheet headed «كشف على الموتسيكل». Highlighted notes include «يوجد شغل في التأسيس الأمامي»; other writing about the carburetor, rear fork, and front fender is partly unclear. No legible date appears.",
+      "links": [{
+        "eventId": "m6",
+        "strength": "probable",
+        "relationship": "Possible supporting image of motorcycle inspection findings relevant to the reported technical defects.",
+        "why": "The sheet is meaningfully consistent with the complaint’s account of an inspection, but it has no legible date and does not clearly establish the specifically alleged broken fork or backrest-installation issue.",
+        "citations": ["Image-visible heading «كشف على الموتسيكل» and highlighted note «يوجد شغل في التأسيس الأمامي»; some handwriting is unclear.", "Complaint PDF, p. 2 — inspection and reported maintenance defects, including «كسر الشوكة الأمامي» (as alleged)."],
+        "chatRefs": []
+      }],
+      "caveats": ["No legible date; the filename is not proof of when the sheet was created.", "Handwriting is partly unclear; do not infer exact defects from unreadable portions."]
+    },
+    {
+      "id": "u2",
+      "type": "image",
+      "label": "Motorcycle photographed with windshield and backrest",
+      "status": "probable",
+      "files": ["Non_WA_Media/IMG-20260922-WA0001.jpg"],
+      "summary": "Image visibly depicts a blue Honda Shadow-style motorcycle with a tall front windshield and rear passenger backrest.",
+      "links": [{
+        "eventId": "m1",
+        "strength": "probable",
+        "relationship": "Shows the windshield and rear passenger backrest described as accessories in the second listing.",
+        "why": "The visible accessories match the complaint’s description, but the image does not identify a specific listing or establish its capture date or location.",
+        "citations": ["Image-visible: front windshield and rear passenger backrest.", "Complaint PDF, p. 1 — the second listing allegedly included photos showing «زجاج أمامي ومسند خلفي للراكب»."],
+        "chatRefs": []
+      }],
+      "caveats": ["Does not establish the motorcycle’s condition, the date/location of capture, or that this is a listing photo."]
+    },
+    {
+      "id": "u3",
+      "type": "image",
+      "label": "Vehicle registration document",
+      "status": "probable",
+      "files": ["Non_WA_Media/IMG-20260926-WA0000.jpg"],
+      "summary": "Image of an Arabic registration card identifying a 2009 Honda Shadow, with chassis and engine numbers, issue/expiry dates, and a technical-inspection year. It was sent in the exported chat after a chassis-number request; it documents vehicle identity/registration, not workshop defects.",
+      "links": [{
+        "eventId": "m6",
+        "strength": "probable",
+        "relationship": "Vehicle-identification/registration document supplied in the context of arranging the 26 September inspection.",
+        "why": "The chat requests the chassis number for booking and then shows this attachment. That associates it with inspection activity, but it does not establish that an inspection occurred or what defects it found.",
+        "citations": ["Image-visible: Honda / Shadow / 2009 and chassis JH2RC50U49K500105; the exact expiry date needs checking because the review notes conflict.", "Chat export, 26/09/2026 13:37 and 14:09 — chassis-number request followed by IMG-20260926-WA0000.jpg.", "Complaint PDF, p. 2 — inspection milestone dated 26 September."],
+        "chatRefs": [
+          {"timestamp": "26/09/2026, 13:37", "excerpt": "ممكن رقم الشاسيه، محتاجه للحجز"},
+          {"timestamp": "26/09/2026, 14:09", "excerpt": "IMG-20260926-WA0000.jpg (file attached)"}
+        ]
+      }],
+      "caveats": ["The image does not establish alleged defects or the earlier verbal representation about registration.", "The expiry date is reported inconsistently in the mapping notes (08/07/2027 vs 01/07/2027); verify directly against the source image before relying on it."]
+    },
+    {
+      "id": "u4",
+      "type": "marketplace",
+      "label": "Facebook Marketplace listing — ‘Honda shadow aerw’",
+      "status": "probable",
+      "files": ["Non_WA_Media/Screenshot_20260928_181419_Facebook.jpg"],
+      "summary": "Screenshot shows a blue Honda Shadow motorcycle. Visible listing text includes ‘Honda shadow aerw’, ‘2009 انجكشن’, price ‘270.000 ج.م.’, and description wording «حاله الزيرو» (like-new/zero condition). The ‘Listed 13 days ago’ label does not establish an exact date.",
+      "links": [{
+        "eventId": "m1",
+        "strength": "probable",
+        "relationship": "Facebook Marketplace listing evidence corresponding to the complaint’s advertised motorcycle and condition claims.",
+        "why": "Model/year and «حاله الزيرو» materially match the complaint’s listing account, but this screenshot cannot be identified as either the 13 July or 15 September listing, and the relative-age label is not an exact date.",
+        "citations": ["Screenshot-visible title ‘Honda shadow aerw’, ‘2009 انجكشن’, and description «هوندا شادو ايرو 2009» / «حاله الزيرو».", "Complaint PDF, p. 1 — two Facebook Marketplace listings and the first listing’s near-new condition claim."],
+        "chatRefs": []
+      }],
+      "caveats": ["Relative listing age is not a verifiable posting date.", "The screenshot does not show the claimed windshield or backrest in its motorcycle photo.", "No conclusion is drawn about the truth or accuracy of the seller’s listing claims."]
+    },
+    {
+      "id": "u5",
+      "type": "marketplace",
+      "label": "Facebook Marketplace listing — Honda Shadow Aero 2009",
+      "status": "probable",
+      "files": ["Non_WA_Media/Screenshot_20260928_181515_Facebook.jpg"],
+      "summary": "Marketplace screenshot for a Honda Shadow Aero 2009. Visible text includes price ‘275.000 ج.م’, condition wording «فابريكة بالكامل» (factory throughout), and feature/accessory claims. The screenshot says ‘Listed 2 months ago’, not an exact date.",
+      "links": [{
+        "eventId": "m1",
+        "strength": "probable",
+        "relationship": "Appears to document an advertisement for the same model and supports some advertised-condition/accessory context in the complaint.",
+        "why": "The model/year, near-original-condition wording, and features overlap with the complaint’s second-listing account, but the relative-age label does not verify 15 September and the wording is not an exact match for «كالجديدة تماماً».",
+        "citations": ["Screenshot-visible title ‘Honda Shadow Aero 2009’, price ‘275.000 ج.م’, and «الحالة: فابريكة بالكامل».", "Complaint PDF, p. 1 — alleged second listing dated 15 September and advertised accessories."],
+        "chatRefs": []
+      }],
+      "caveats": ["The relative ‘Listed 2 months ago’ label does not establish the listing date.", "A Facebook link appears in chat on 26 September, but it is not established as this exact listing/image.", "No conclusion is drawn about the truth or accuracy of listing claims."]
+    },
+    {
+      "id": "u6",
+      "type": "image",
+      "label": "Facebook image — motorcycle accessories (2 of 11)",
+      "status": "probable",
+      "files": ["Non_WA_Media/Screenshot_20260928_200322_Facebook.jpg"],
+      "summary": "Image shows a blue-and-silver cruiser from the rear-left with a tall transparent windshield and passenger backrest. A Facebook-style viewer indicates ‘2 of 11’; no date or listing text is visible.",
+      "links": [{
+        "eventId": "m1",
+        "strength": "probable",
+        "relationship": "Photographic evidence of accessories described in the complaint’s second Marketplace listing.",
+        "why": "The windshield and backrest visually match the accessories described, but the photo does not identify the listing, motorcycle, or date.",
+        "citations": ["Image-visible: Facebook-style viewer ‘2 of 11’; motorcycle has windshield and rear passenger backrest.", "Complaint PDF, p. 1 — accessories said to be shown in photos: «زجاج أمامي ومسند خلفي للراكب»."],
+        "chatRefs": []
+      }],
+      "caveats": ["No listing date, text, or identifier is legible; the filename is not used to establish event date."]
+    },
+    {
+      "id": "u7",
+      "type": "screenshot",
+      "label": "WhatsApp Business follow-up screenshot",
+      "status": "probable",
+      "files": ["Non_WA_Media/Screenshot_20261124_201214_WhatsAppBusiness.jpg"],
+      "summary": "Screenshot shows date separators from 30 October to 15 November 2026 and messages about repayment and attempts to resolve the dispute. Audio-note icons are present, but their contents were not reviewed.",
+      "links": [{
+        "eventId": "m8",
+        "strength": "probable",
+        "relationship": "Later follow-up messages about return of money and attempts to settle are consistent with the complaint’s account of continuing post-dispute contact.",
+        "why": "The screenshot contains substantive repayment/resolution content on dates later than the milestone’s start but within its continuing-contact description. It alone does not establish the identities of all participants beyond the displayed conversation context.",
+        "citations": ["Screenshot-visible, 31 October: «أنا لا شريك معاك في تجارة، ولا أنا مسؤول عن تسويق موتوسيكلك أو إيجاد زبون لها عشان ترد لي فلوسي!» and rejection of tying repayment to a sale.", "Screenshot-visible, 1 November: «ولما ظهرت العيوب الصيانة في الفحص وتكلفتها، تم إلغاء البيع بناءً عليه» and «عرفني الخيار اليناسبك».", "Complaint PDF, p. 3 — «خلال الفترة من 28 سبتمبر حتى تاريخه» and continuing efforts to resolve."],
+        "chatRefs": [
+          {"timestamp": "31/10/2026, 22:21", "excerpt": "أنا لا شريك معاك في تجارة، ولا أنا مسؤول عن تسويق موتوسيكلك أو إيجاد زبون لها عشان ترد لي فلوسي!"},
+          {"timestamp": "01/11/2026, 00:24", "excerpt": "ولما ظهرت العيوب الصيانة في الفحص وتكلفتها، تم إلغاء البيع بناءً عليه"},
+          {"timestamp": "01/11/2026, 00:25", "excerpt": "عرفني الخيار اليناسبك"}
+        ]
+      }],
+      "caveats": ["Visible audio-note contents were not reviewed or verified against audio.", "Dates and message text are visible in the screenshot, but identities are not independently established here."]
+    },
+    {
+      "id": "u8",
+      "type": "call",
+      "label": "Call — 27 September 2026, 18:09:25",
+      "status": "confirmed",
+      "files": ["call recordings/Callrecording+201000769777_260927_180925.mp3", "call recordings/تفريغ_مكالمة_2026-09-27_180925_مصطفى_محمود.txt"],
+      "transcript": "call recordings/تفريغ_مكالمة_2026-09-27_180925_مصطفى_محمود.txt",
+      "audio": "call recordings/Callrecording+201000769777_260927_180925.mp3",
+      "summary": "The supplied Arabic transcript discusses registration/paperwork, windshield and backrest shown in listing photos, price/payment terms, and a planned inspection/test ride. It records continued plans to meet and proceed if satisfied. The audio exists, but was not independently compared with the transcript.",
+      "links": [{
+        "eventId": "m7",
+        "strength": "confirmed",
+        "relationship": "Contemporaneous call discussing issues that overlap with the complaint’s 27 September account, especially ownership/paperwork and advertised accessories; it records a plan to inspect/test ride, not the later asserted outcome.",
+        "why": "The transcript explicitly dates the call to 27 September and substantively discusses transfer concerns, the missing/broken windshield, uncertain backrest, and plans to inspect/test ride. It does not establish a deposit-return demand, refusal, or alleged attempted flight.",
+        "citations": ["Transcript lines 2–3: date 27 September; time 18:09:25 per filename, timezone unspecified.", "Transcript lines 81–107 and 115–143: windshield/backrest in photos, broken windshield, backrest availability uncertainty, and price discussion.", "Transcript lines 160–185: registration/transfer discussion; lines 342–386: plans to meet, inspect, and consider a test ride.", "Complaint PDF, pp. 2–3 — 27 September account, including transfer concerns, advertised accessories, and the allegation about a road test."],
+        "chatRefs": [
+          {"timestamp": "27/09/2026, 17:58", "excerpt": "يلا بينا خلينا نتقابل في شيل اوت الي على طريق السخنة"},
+          {"timestamp": "27/09/2026, 18:00", "excerpt": "طلعت شهادة المخالفات؟"}
+        ]
+      }],
+      "caveats": ["The MP3 was not listened to for verification; the transcript is not independently checked against the recording.", "The transcript says it is automated and warns of possible word/number errors and uncertain speaker attribution.", "The transcript supports discussion and intended inspection/test ride, not the complaint’s alleged deposit refusal or attempted flight."]
+    },
+    {
+      "id": "u9",
+      "type": "call",
+      "label": "Call — 28 September 2026, 16:39:55",
+      "status": "confirmed",
+      "files": ["call recordings/Callrecording+201000769777_260928_163955.mp3", "call recordings/Call_2026-09-28_163955_Mustafa_Mahmoud.txt"],
+      "transcript": "call recordings/Call_2026-09-28_163955_Mustafa_Mahmoud.txt",
+      "audio": "call recordings/Callrecording+201000769777_260928_163955.mp3",
+      "summary": "The supplied Arabic transcript records discussion of not completing the purchase after inspection/anticipated costs and the EGP 10,000 deposit. It says repayment was offered when the motorcycle sold or funds became available, without a firm date; the buyer requested a transfer within 15 days and planned to follow up. The MP3 was not independently compared with the transcript.",
+      "links": [{
+        "eventId": "m8",
+        "strength": "confirmed",
+        "relationship": "Directly relevant to the complaint’s account of post-decision contact and no immediate, definite deposit-repayment date.",
+        "why": "The transcript dates the conversation to 28 September and records that repayment would occur when the motorcycle sold or money became available, without a definite time. This is a direct content/date overlap, not proof of any legal conclusion.",
+        "citations": ["Transcript lines 2–3: 28 September 2026; 16:39:55 per filename, timezone unspecified.", "Transcript lines 33–38, 111–119, and 261–284: repayment linked to sale or availability of money, with no definite date.", "Complaint PDF, p. 3 — period beginning 28 September and alleged refusal/continuing contact."],
+        "chatRefs": [
+          {"timestamp": "28/09/2026, 17:39", "excerpt": "شوف لو كده هتوصل لايه وعرفني"},
+          {"timestamp": "28/09/2026, 20:33", "excerpt": "وصلت لحاجة؟"}
+        ]
+      }],
+      "caveats": ["The MP3 was not listened to for verification; the transcript is not independently checked against the recording.", "The transcript says it is automated and warns that speaker attribution may be inaccurate.", "The time is attributed to the filename; timezone unspecified."]
+    },
+    {
+      "id": "u10",
+      "type": "workbook",
+      "label": "Honda Shadow maintenance estimates workbook",
+      "status": "probable",
+      "files": ["Non_WA_Media/honda-shadow-maintenance-tiers.xlsx"],
+      "summary": "Three sheets (Budget, Mid-Range, Premium) give EGP estimates for Honda Shadow maintenance/accessories. Priced-item sums are EGP 10,330, EGP 16,180, and EGP 22,080; some tire/rim amounts are marked TBD. The workbook does not show that any work was performed or that these estimates were incurred.",
+      "links": [{
+        "eventId": "m7",
+        "strength": "probable",
+        "relationship": "Estimated brake/tire/oil categories plausibly correspond to the complaint’s stated maintenance-cost concern; not proof of actual inspection costs.",
+        "why": "The workbook has matching expense categories, but no date, inspection linkage, or evidence that it was used in the transaction.",
+        "citations": ["Workbook sheets Budget Tier, Mid-Range Tier, Premium Tier; priced-item sums EGP 10,330 / 16,180 / 22,080; some tire/rim amounts TBD.", "Complaint PDF, p. 2, 27 September — «التكلفة المحتملة لصيانة الفرامل والإطارات والزيوت»."],
+        "chatRefs": []
+      }],
+      "caveats": ["Estimates only; some costs are TBD. No date or evidence of work performed or costs incurred."]
+    },
+    {
+      "id": "u11",
+      "type": "note",
+      "label": "Separate ‘Whats app conversations’ note",
+      "status": "unsupported",
+      "files": ["Non_WA_Media/Whats app conversations.txt"],
+      "summary": "The file contains only the URL https://alboredy.github.io/HondaComp/; it has no separate messages, dates, or event details. The linked material was not accessed or attributed to this note.",
+      "links": [],
+      "caveats": ["No timeline association is established by this note alone."]
+    },
+    {
+      "id": "u12",
+      "type": "whatsapp",
+      "label": "WhatsApp conversation and embedded media",
+      "status": "confirmed",
+      "files": [
+        "chat.txt", "IMG-20260926-WA0000.jpg", "IMG-20260927-WA0005.jpg", "VID-20260927-WA0000.mp4",
+        "PTT-20260916-WA0001.opus", "PTT-20260916-WA0002.opus", "PTT-20260916-WA0003.opus", "PTT-20260916-WA0004.opus", "PTT-20260916-WA0005.opus", "PTT-20260916-WA0006.opus",
+        "PTT-20260921-WA0020.opus", "PTT-20260922-WA0007.opus", "PTT-20260922-WA0008.opus", "PTT-20260922-WA0009.opus", "PTT-20260922-WA0010.opus", "PTT-20260922-WA0011.opus", "PTT-20260922-WA0012.opus", "PTT-20260922-WA0016.opus",
+        "PTT-20260923-WA0021.opus", "PTT-20260923-WA0022.opus", "PTT-20260925-WA0014.opus", "PTT-20260925-WA0015.opus", "PTT-20260925-WA0016.opus", "PTT-20260925-WA0017.opus", "PTT-20260925-WA0018.opus", "PTT-20260925-WA0019.opus",
+        "PTT-20260926-WA0002.opus", "PTT-20260926-WA0003.opus", "PTT-20260926-WA0004.opus", "PTT-20260926-WA0005.opus", "PTT-20260927-WA0002.opus", "PTT-20260927-WA0003.opus", "PTT-20260927-WA0004.opus",
+        "PTT-20260928-WA0000.opus", "PTT-20260928-WA0001.opus", "PTT-20260928-WA0002.opus", "PTT-20260928-WA0003.opus", "PTT-20260929-WA0002.opus", "PTT-20261012-WA0000.opus", "PTT-20261013-WA0005.opus", "PTT-20261013-WA0008.opus",
+        "PTT-20261030-WA0002.opus", "PTT-20261031-WA0019.opus", "PTT-20261101-WA0000.opus", "PTT-20261101-WA0001.opus", "PTT-20261101-WA0011.opus"
+      ],
+      "summary": "The export documents early meeting/location coordination, inspection scheduling, a registration-document photo, a workshop-report photo, an indoor motorcycle video, and later messages seeking repayment/resolution. These provide context for several events but do not independently establish all allegations. Date-coded WhatsApp voice notes remain unreviewed and are not transcribed here.",
+      "links": [
+        {
+          "eventId": "m2", "strength": "confirmed", "relationship": "Supports meeting/location coordination ahead of the initial inspection.",
+          "why": "Messages on 15 and 16 September include a meeting-location reference and a meeting time, an explicit date/content overlap with the complaint’s arrangement to meet.",
+          "citations": ["Chat export, 15/09/2026 22:00–22:01 and 16/09/2026 11:37.", "Complaint PDF, p. 1 — 15 September contact and agreement to meet the next day."],
+          "chatRefs": [{"timestamp": "15/09/2026, 22:00", "excerpt": "دي شيل اوت الي كنت بقول عنها"}, {"timestamp": "16/09/2026, 11:37", "excerpt": "موعدنا الساعة ٧ ان شاء الله"}]
+        },
+        {
+          "eventId": "m5", "strength": "confirmed", "relationship": "Supports repeated inspection scheduling and follow-up with the inspection center.",
+          "why": "Messages explicitly ask about the inspection appointment, booking, and whether the center responded during the complaint’s 22–25 September period.",
+          "citations": ["Chat export, 23/09/2026 20:57–21:17; 24/09/2026 17:42; 25/09/2026 16:52–16:53.", "Complaint PDF, p. 2 — «من 22 إلى 25 سبتمبر 2026» and «ظل يماطل ويؤجل المواعيد»."],
+          "chatRefs": [{"timestamp": "23/09/2026, 20:57", "excerpt": "عرفت موعد الفحص هيكون امتى؟"}, {"timestamp": "23/09/2026, 21:12", "excerpt": "هتحجز ولا هتعمل الفحص؟"}, {"timestamp": "24/09/2026, 17:42", "excerpt": "حد رد عليك ولا نروحلهم؟"}, {"timestamp": "25/09/2026, 16:53", "excerpt": "هما ردو عليك؟"}]
+        },
+        {
+          "eventId": "m6", "strength": "confirmed", "relationship": "Supports that a workshop inspection report was produced and shared.",
+          "why": "The 27 September message attaches a photo visibly headed «كشف على الموتسيكل» and branded «THE DOCTOR», consistent with the complaint’s account of a 26 September workshop inspection. This is not an independent expert verification of handwritten details.",
+          "citations": ["Chat export, 27/09/2026 23:33 — IMG-20260927-WA0005.jpg; visible heading «كشف على الموتسيكل».", "Complaint PDF, p. 2 — workshop inspection and reported defects."],
+          "chatRefs": [{"timestamp": "27/09/2026, 23:33", "excerpt": "IMG-20260927-WA0005.jpg (file attached)"}]
+        },
+        {
+          "eventId": "m7", "strength": "probable", "relationship": "Partly supports contemporaneous motorcycle testing/follow-up, but not the alleged attempted flight or refund refusal.",
+          "why": "The attached 27 September video shows the motorcycle being started and revved indoors; nearby messages discuss meeting and paperwork. It does not show a public-road test or attempted escape.",
+          "citations": ["Chat export, 27/09/2026 17:49 — video attachment; visual review 00:18–01:00 shows ignition/start, idling and revving indoors.", "Chat export, 27/09/2026 17:58–18:00 — messages about meeting and the certificate of violations.", "Complaint PDF, pp. 2–3 — alleged attempted flight during a road test."],
+          "chatRefs": [{"timestamp": "27/09/2026, 17:49", "excerpt": "VID-20260927-WA0000.mp4 (file attached)"}, {"timestamp": "27/09/2026, 17:58", "excerpt": "يلا بينا خلينا نتقابل في شيل اوت الي على طريق السخنة"}, {"timestamp": "27/09/2026, 18:00", "excerpt": "طلعت شهادة المخالفات؟"}]
+        },
+        {
+          "eventId": "m8", "strength": "probable", "relationship": "Supports continuing post-dispute contact and requests about return of money, but not an explicit refusal in visible chat text.",
+          "why": "Later messages explicitly ask about transfer or meeting to recover money. The seller’s relevant replies are voice-note attachments that were not reviewed or transcribed.",
+          "citations": ["Chat export, 11–13 October, 30 October, and 31 October 2026 — repeated follow-ups and transfer/meeting requests.", "Complaint PDF, p. 3 — continuing contact from 28 September and alleged refusal to return the deposit."],
+          "chatRefs": [{"timestamp": "12/10/2026, 11:49", "excerpt": "عرفني لو هتقدر تحول عليه الفلوس أو تحب نتقابل في أقرب وقت ونكون قفلنا صفحة الموضوع ده."}, {"timestamp": "30/10/2026, 18:17", "excerpt": "انا محتاج الفلوس ضروري، فممكن اعرف امتى تقدر تحولي الفلوس أو نتقابل؟"}, {"timestamp": "31/10/2026, 22:21", "excerpt": "فلوسي دفعتها في مرحلة اولية من بيعة ما تمتش"}]
+        }
+      ],
+      "caveats": ["The WhatsApp PTT voice notes were not listened to or transcribed; their contents are not characterized.", "The registration-document expiry date is inconsistent across evidence-review notes (08/07/2027 vs 01/07/2027).", "The video shows indoor starting/revving only, not a road test or alleged attempted escape.", "The 1-byte ‘WhatsApp Chat with +20 10 00769777’ path is of unclear nature and is not treated as readable evidence."]
+    }
+  ]
+}

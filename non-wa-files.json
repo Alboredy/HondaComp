@@ -1,0 +1,16 @@
+{
+  "folder": "Non_WA_Media",
+  "fileCount": 10,
+  "files": [
+    {"name": "20260927_222958(1).jpg", "path": "Non_WA_Media/20260927_222958(1).jpg", "type": "image", "category": "Inspection sheet photo", "mime": "image/jpeg", "sizeBytes": 1136040},
+    {"name": "IMG-20260922-WA0001.jpg", "path": "Non_WA_Media/IMG-20260922-WA0001.jpg", "type": "image", "category": "Motorcycle photo", "mime": "image/jpeg", "sizeBytes": 244851},
+    {"name": "IMG-20260926-WA0000.jpg", "path": "Non_WA_Media/IMG-20260926-WA0000.jpg", "type": "image", "category": "Vehicle registration document image", "mime": "image/jpeg", "sizeBytes": 136961},
+    {"name": "Screenshot_20260928_181419_Facebook.jpg", "path": "Non_WA_Media/Screenshot_20260928_181419_Facebook.jpg", "type": "image", "category": "Facebook Marketplace screenshot", "mime": "image/jpeg", "sizeBytes": 1023422},
+    {"name": "Screenshot_20260928_181515_Facebook.jpg", "path": "Non_WA_Media/Screenshot_20260928_181515_Facebook.jpg", "type": "image", "category": "Facebook Marketplace screenshot", "mime": "image/jpeg", "sizeBytes": 1238386},
+    {"name": "Screenshot_20260928_200322_Facebook.jpg", "path": "Non_WA_Media/Screenshot_20260928_200322_Facebook.jpg", "type": "image", "category": "Facebook image / accessories", "mime": "image/jpeg", "sizeBytes": 936847},
+    {"name": "Screenshot_20261124_201214_WhatsAppBusiness.jpg", "path": "Non_WA_Media/Screenshot_20261124_201214_WhatsAppBusiness.jpg", "type": "image", "category": "WhatsApp Business screenshot", "mime": "image/jpeg", "sizeBytes": 2925843},
+    {"name": "Whats app conversations.txt", "path": "Non_WA_Media/Whats app conversations.txt", "type": "text", "category": "Text note", "mime": "text/plain", "sizeBytes": 38},
+    {"name": "honda-shadow-maintenance-tiers.xlsx", "path": "Non_WA_Media/honda-shadow-maintenance-tiers.xlsx", "type": "spreadsheet", "category": "Maintenance estimates workbook", "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "sizeBytes": 15334},
+    {"name": "التسلسل الزمني.pdf", "path": "Non_WA_Media/التسلسل الزمني.pdf", "type": "pdf", "category": "Complaint chronology PDF", "mime": "application/pdf", "sizeBytes": 276579}
+  ]
+}

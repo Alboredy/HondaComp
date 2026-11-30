@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#153b36" />
+  <meta name="description" content="Read and search the WhatsApp conversation archive with Cairo-local date dividers and linked complaint messages." />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>WhatsApp conversations — Honda complaint</title>
+  <style>
+    :root { color-scheme:light; --page:#f2f4f2; --surface:#fff; --ink:#172126; --muted:#667781; --line:#dce3e0; --accent:#176c5a; --accent-soft:#e0f1e9; --sent:#d9fdd3; --received:#fff; --chat-bg:#efeae2; --system:#fff1ce; --warning:#fff3d6; --warning-ink:#664a13; --highlight:#ffe9a6; --shadow:0 8px 28px rgba(22,44,38,.07); }
+    :root[data-theme="dark"] { color-scheme:dark; --page:#10151b; --surface:#171f27; --ink:#e9eef2; --muted:#a6b1bb; --line:#2d3843; --accent:#82c9b2; --accent-soft:#1b382f; --sent:#234c38; --received:#202932; --chat-bg:#141b20; --system:#3b311b; --warning:#3b311b; --warning-ink:#f0d99c; --highlight:#504315; --shadow:0 8px 28px rgba(0,0,0,.18); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--page); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
+    button,input { font:inherit; } a { color:var(--accent); } :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    .page { width:min(1180px,100%); margin:0 auto; padding:22px 22px 48px; }
+    .hero { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; flex-wrap:wrap; }
+    h1 { margin:0; font:700 clamp(1.55rem,3.3vw,2.1rem)/1.15 Georgia,"Times New Roman",serif; }
+    h2 { margin:0; font:700 1.1rem/1.3 Georgia,"Times New Roman",serif; }
+    .subtitle { margin-top:5px; color:var(--muted); font-size:.88rem; }
+    .perspective { margin-top:10px; padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--muted); font-size:.82rem; }
+    .perspective strong { color:var(--ink); }
+    .page-nav { display:flex; flex-wrap:wrap; gap:8px; margin:15px 0; }
+    .nav-link { display:inline-flex; align-items:center; border:1px solid var(--accent); border-radius:8px; padding:8px 12px; background:var(--surface); color:var(--accent); text-decoration:none; font-size:.83rem; font-weight:700; }
+    .nav-link.current { background:var(--accent); color:#fff; }
+    .public-warning { margin:12px 0; padding:12px 15px; border:1px solid #e9d29c; border-left:5px solid #c88f18; border-radius:9px; background:var(--warning); color:var(--warning-ink); font-size:.88rem; }
+    #load-status { margin:14px 0; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--muted); }
+    #load-status.error { border-color:#c45d5d; color:#ad2e2e; }
+    .chat-shell { display:flex; flex-direction:column; height:min(78vh,900px); min-height:500px; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:var(--chat-bg); box-shadow:var(--shadow); }
+    .chat-header { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; background:#075e54; color:#fff; }
+    .chat-header h2 { font:700 1rem/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .chat-subtitle { margin-top:2px; color:rgba(255,255,255,.8); font-size:.74rem; }
+    .chat-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .chat-controls input { width:min(280px,58vw); min-height:39px; padding:0 11px; border:1px solid rgba(255,255,255,.35); border-radius:8px; background:#fff; color:#172126; font-size:.85rem; }
+    .right-label { font-size:.76rem; white-space:nowrap; }
+    .chat-focus-note { min-height:38px; padding:8px 12px; border-bottom:1px solid var(--line); background:var(--surface); color:var(--muted); font-size:.8rem; }
+    #chat-box { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:7px; padding:14px; background-color:var(--chat-bg); background-image:radial-gradient(rgba(112,101,87,.10) .75px,transparent .75px); background-size:18px 18px; }
+    .message { position:relative; max-width:min(82%,650px); padding:8px 10px 7px; border-radius:9px; box-shadow:0 1px 1.5px rgba(0,0,0,.12); overflow-wrap:anywhere; }
+    .message.sent { align-self:flex-end; background:var(--sent); border-top-right-radius:2px; }
+    .message.received { align-self:flex-start; background:var(--received); border-top-left-radius:2px; }
+    .message.system-message { align-self:center; max-width:90%; margin:3px 0; padding:6px 12px; border-radius:9px; background:var(--system); color:#58646a; text-align:center; font-size:.78rem; }
+    .message.linked-highlight { box-shadow:0 0 0 3px #d09b21,0 2px 7px rgba(0,0,0,.17); }
+    .message-sender { margin:0 0 3px; color:#087c9e; font-size:.76rem; font-weight:700; }
+    .message-text { white-space:pre-wrap; font-size:.93rem; line-height:1.42; }
+    .message-time { display:block; margin-top:4px; color:var(--muted); font-size:.67rem; text-align:right; }
+    .date-divider { position:sticky; top:4px; z-index:1; align-self:center; max-width:92%; margin:8px 0 5px; padding:6px 13px; border:1px solid rgba(98,112,117,.13); border-radius:999px; background:color-mix(in srgb,var(--surface) 94%,transparent); color:var(--muted); box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:.74rem; font-weight:650; line-height:1.2; text-align:center; backdrop-filter:blur(5px); }
+    .chat-image,.chat-video { display:block; max-width:100%; max-height:360px; margin-top:3px; border-radius:6px; }
+    .chat-image { cursor:zoom-in; object-fit:contain; }
+    audio { display:block; width:min(310px,100%); height:40px; margin-top:3px; }
+    .file-link { display:inline-flex; align-items:center; max-width:100%; margin-top:3px; padding:9px 11px; border-radius:7px; background:rgba(0,0,0,.055); color:#087c9e; font-size:.84rem; font-weight:600; text-decoration:none; overflow-wrap:anywhere; }
+    .empty-state { margin:20px 0; color:var(--muted); text-align:center; }
+    .footer { margin-top:14px; color:var(--muted); font-size:.78rem; }
+    .footer p { margin:6px 0; }
+    #lightbox { position:fixed; inset:0; z-index:10; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(7,13,16,.94); cursor:zoom-out; }
+    #lightbox.open { display:flex; }
+    #lightbox-image { max-width:100%; max-height:100%; object-fit:contain; }
+    #lightbox-close { position:absolute; top:12px; right:14px; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:25px; cursor:pointer; }
+    @media(max-width:760px) { .page{padding:15px 12px 40px}.chat-shell{height:72vh;min-height:420px}.message{max-width:90%}.chat-controls{width:100%;justify-content:space-between} }
+    @media(prefers-reduced-motion:reduce) { *{scroll-behavior:auto!important;transition:none!important;animation:none!important} }
+    body.site-locked > main, body.site-locked > #lightbox { display:none !important; }
+    .access-gate { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:var(--page); color:var(--ink); }
+    .access-gate[hidden] { display:none; }
+    .access-card { width:min(420px,100%); padding:28px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+    .access-mark { display:grid; place-items:center; width:46px; height:46px; margin-bottom:15px; border-radius:14px; background:var(--accent); color:#fff; font-weight:800; }
+    .access-card h1 { font-size:1.55rem; }
+    .access-card p { color:var(--muted); font-size:.88rem; }
+    .access-card label { display:block; margin:16px 0 5px; font-size:.84rem; font-weight:700; }
+    .access-card input { width:100%; min-height:44px; padding:8px 11px; border:1px solid var(--line); border-radius:8px; background:var(--page); color:var(--ink); }
+    .access-card button { width:100%; min-height:44px; margin-top:12px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:750; cursor:pointer; }
+    .access-card .access-disclaimer { margin:18px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:.76rem; }
+    #access-error { min-height:1.3em; margin:7px 0 0; color:#b42318; font-size:.82rem; }
+  </style>
+</head>
+<body class="site-locked">
+  <div id="access-gate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <section class="access-card">
+      <div class="access-mark" aria-hidden="true">HC</div>
+      <h1 id="access-title">Evidence viewer</h1>
+      <p>Enter the password to continue to the WhatsApp conversations.</p>
+      <form id="access-form">
+        <label for="access-password">Password</label>
+        <input id="access-password" type="password" inputmode="numeric" autocomplete="current-password" required autofocus />
+        <button type="submit">Unlock viewer</button>
+        <p id="access-error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="access-disclaimer">This browser-side prompt is not secure access control. Repository files may still be accessible directly.</p>
+    </section>
+  </div>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <h1>WhatsApp conversations</h1>
+        <div class="subtitle">Search the complete exported conversation and follow milestone-linked messages.</div>
+        <div class="perspective">Fixed right-side perspective: <strong>+20 10 90667899</strong></div>
+      </div>
+      <button id="theme-toggle" type="button" class="nav-link" aria-label="Toggle light and dark mode">Toggle theme</button>
+    </header>
+    <nav class="page-nav" aria-label="Main pages">
+      <a class="nav-link" id="timeline-link" href="index.html">View complaint timeline</a>
+      <a class="nav-link current" href="chat.html" aria-current="page">All WhatsApp conversations</a>
+      <a class="nav-link" href="documents.html">Explore Non-WA files</a>
+    </nav>
+    <div class="public-warning"><strong>Access limitation:</strong> the launch password is a client-side viewing barrier, not secure access control. The password and repository originals can be accessed through page code or direct file URLs.</div>
+    <noscript><div class="public-warning">JavaScript is required to load and display the chat export.</div></noscript>
+    <div id="load-status" role="status">Loading the WhatsApp export…</div>
+    <section class="chat-shell" aria-label="WhatsApp conversation viewer">
+      <header class="chat-header">
+        <div><h2>Conversation archive</h2><div class="chat-subtitle">Read-only · exported timestamps interpreted as Cairo-local wall time</div></div>
+        <div class="chat-controls"><span class="right-label">Right side: <strong>+20 10 90667899</strong></span><input id="chat-search" type="search" placeholder="Search messages" aria-label="Search messages or senders" autocomplete="off" /></div>
+      </header>
+      <div id="chat-focus-note" class="chat-focus-note" aria-live="polite">All messages are shown; messages linked to a selected timeline milestone will be highlighted.</div>
+      <div id="msg-count" class="chat-focus-note" aria-live="polite">Loading message count…</div>
+      <div id="chat-box" aria-label="Conversation" aria-live="polite"></div>
+    </section>
+    <footer class="footer">
+      <p>Messages from +20 10 90667899 remain on the right in green; other messages remain on the left. The export contains no source timezone, so its timestamp text is treated as Cairo-local wall time, matching the previous viewer.</p>
+      <p>Date-pill dividers group messages by the date shown in Africa/Cairo. Select a linked message from the timeline page to highlight matching messages here; all messages remain visible.</p>
+    </footer>
+  </main>
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview"><button id="lightbox-close" type="button" aria-label="Close image preview">×</button><img id="lightbox-image" alt="Full-size chat image" /></div>
+  <script src="access-gate.js" defer data-page-script="chat.js"></script>
+</body>
+</html>
