@@ -1,357 +1,134 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#153b36" />
-  <meta name="description" content="A source-linked evidence viewer for the Honda complaint chronology, WhatsApp conversation, and repository exhibits." />
+  <meta name="theme-color" content="#334E68" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3C/svg%3E" />
+  <meta name="description" content="عارض عربي لمراجعة تسجيلات المكالمات ومحادثات واتساب وبقية المستندات والأدلة." />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Honda complaint — evidence timeline</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --page: #f2f4f2;
-      --surface: #fff;
-      --ink: #172126;
-      --muted: #667781;
-      --line: #dce3e0;
-      --accent: #176c5a;
-      --accent-soft: #e0f1e9;
-      --warning: #fff3d6;
-      --warning-ink: #664a13;
-      --sent: #d9fdd3;
-      --received: #fff;
-      --chat-bg: #efeae2;
-      --system: #fff1ce;
-      --probable: #8a5a12;
-      --confirmed: #1c7658;
-      --uncertain: #886b17;
-      --unsupported: #6c7075;
-      --highlight: #ffe9a6;
-      --shadow: 0 8px 28px rgba(22, 44, 38, .07);
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --page: #10151b;
-      --surface: #171f27;
-      --ink: #e9eef2;
-      --muted: #a6b1bb;
-      --line: #2d3843;
-      --accent: #82c9b2;
-      --accent-soft: #1b382f;
-      --warning: #3b311b;
-      --warning-ink: #f0d99c;
-      --sent: #234c38;
-      --received: #202932;
-      --chat-bg: #141b20;
-      --system: #3b311b;
-      --probable: #e6ba70;
-      --confirmed: #82c9a6;
-      --uncertain: #e8d073;
-      --unsupported: #c2c8cd;
-      --highlight: #504315;
-      --shadow: 0 8px 28px rgba(0,0,0,.18);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-    button, input, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    .page { width: min(1180px, 100%); margin: 0 auto; padding: 22px 22px 54px; }
-    .hero { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:16px; }
-    .brand { display:flex; gap:13px; align-items:center; min-width:0; }
-    .brand-mark { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:14px; background:var(--accent); color:#fff; font-size:.95rem; font-weight:800; letter-spacing:-.04em; }
-    h1 { margin:0; font:700 clamp(1.55rem, 3.3vw, 2.1rem)/1.15 Georgia, "Times New Roman", serif; }
-    .subtitle { color:var(--muted); margin-top:4px; font-size:.88rem; }
-    .hero-actions { display:flex; align-items:center; gap:10px; }
-    .perspective { border:1px solid var(--line); border-radius:999px; padding:7px 12px; background:var(--surface); font-size:.82rem; color:var(--muted); white-space:nowrap; }
-    .perspective strong { color:var(--ink); }
-    .icon-button, .ghost-button, .secondary-button, .primary-button, .filter-chip, .text-button { cursor:pointer; }
-    .icon-button { width:38px; height:38px; border-radius:50%; border:1px solid var(--line); background:var(--surface); color:var(--ink); }
-    .public-warning { padding:12px 15px; border:1px solid #e9d29c; border-left:5px solid #c88f18; border-radius:9px; background:var(--warning); color:var(--warning-ink); font-size:.9rem; }
-    .source-banner { margin:13px 0 0; padding:10px 13px; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--muted); font-size:.84rem; }
-    .source-banner a { color:var(--accent); font-weight:650; }
-    .section-card { margin-top:17px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); overflow:hidden; }
-    .section-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px 18px 8px; flex-wrap:wrap; }
-    h2 { margin:0; font:700 1.15rem/1.3 Georgia, "Times New Roman", serif; }
-    h3 { font-size:1rem; line-height:1.35; margin:0 0 8px; }
-    .section-tools { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-    .ghost-button { border:1px solid var(--line); border-radius:7px; background:var(--surface); padding:6px 11px; color:var(--ink); font-size:.82rem; }
-    .timeline-wrap { overflow-x:auto; overscroll-behavior-x:contain; scrollbar-color:var(--line) transparent; }
-    .timeline-track { display:flex; position:relative; gap:0; width:max-content; min-width:100%; padding:15px 18px 17px; }
-    .timeline-track::before { position:absolute; content:""; top:76px; left:26px; right:26px; height:2px; background:var(--line); }
-    .timeline-node { position:relative; z-index:1; display:flex; flex:none; flex-direction:column; align-items:flex-start; width:192px; min-height:164px; padding:0 13px 9px 0; border:0; background:transparent; color:var(--ink); text-align:left; cursor:pointer; }
-    .node-date { display:flex; height:54px; color:var(--accent); font-size:.72rem; line-height:1.2; font-weight:750; }
-    .node-date span { display:inline-block; max-width:100%; padding:3px 6px; border:1px solid var(--line); border-radius:6px; background:var(--surface); overflow-wrap:anywhere; }
-    .node-dot { display:block; width:14px; height:14px; margin:0 0 11px 2px; border:3px solid var(--accent); border-radius:50%; background:var(--surface); }
-    .timeline-node[aria-pressed="true"] .node-dot { background:var(--accent); box-shadow:0 0 0 4px var(--accent-soft); }
-    .node-title { display:block; font-size:.85rem; line-height:1.28; }
-    .node-title-ar { display:block; margin-top:4px; max-width:175px; color:var(--muted); font-size:.75rem; line-height:1.38; }
-    .node-count { display:inline-block; margin-top:7px; border-radius:999px; background:var(--accent-soft); color:var(--accent); padding:2px 7px; font-size:.7rem; font-weight:700; }
-    .timeline-node:hover .node-title { color:var(--accent); }
-    .event-detail { padding:14px 18px 16px; border-top:1px solid var(--line); background:color-mix(in srgb, var(--surface) 88%, var(--accent-soft)); }
-    .event-detail-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .event-detail-heading h3 { margin:0; font-size:1rem; }
-    .arabic-title { margin:4px 0 0; color:var(--muted); }
-    .event-date-chip { border:1px solid var(--line); border-radius:999px; padding:4px 9px; color:var(--muted); background:var(--surface); font-size:.75rem; }
-    .event-date-detail { margin:8px 0 0; color:var(--muted); font-size:.8rem; }
-    .timeline-order-note { margin:0; padding:0 18px 11px; color:var(--muted); font-size:.79rem; }
-    .event-summary { max-width:85ch; margin:9px 0; }
-    .source-line { margin:0; color:var(--muted); font-size:.8rem; }
-    .quiet { margin:0; color:var(--muted); font-size:.87rem; }
-    .inline-actions { margin-top:10px; }
-    .primary-button, .secondary-button { display:inline-flex; justify-content:center; align-items:center; gap:7px; border:1px solid var(--accent); border-radius:8px; padding:8px 12px; background:var(--accent); color:#fff; text-decoration:none; font-size:.82rem; font-weight:700; }
-    .secondary-button { background:var(--surface); color:var(--accent); }
-    .page-nav { display:flex; flex-wrap:wrap; gap:9px; margin:15px 0 4px; }
-    .primary-button:hover, .secondary-button:hover, .ghost-button:hover { filter:brightness(.97); }
-    .tabs { display:flex; gap:8px; margin:18px 0 12px; overflow-x:auto; }
-    .tab-button { flex:1 0 165px; border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:var(--surface); color:var(--ink); text-align:left; font-weight:700; cursor:pointer; }
-    .tab-button span { display:block; margin-top:2px; color:var(--muted); font-size:.76rem; font-weight:400; }
-    .tab-button[aria-selected="true"] { border-color:var(--accent); background:var(--accent-soft); box-shadow:inset 0 0 0 1px var(--accent); }
-    .view-panel[hidden] { display:none; }
-    .view-panel { padding:0 0 10px; }
-    .view-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:8px 0 12px; }
-    .view-heading p { margin:4px 0 0; color:var(--muted); font-size:.86rem; }
-    .filter-row { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
-    .filter-chip { border:1px solid var(--line); border-radius:999px; padding:5px 11px; background:var(--surface); color:var(--ink); font-size:.8rem; }
-    .filter-chip[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:#fff; }
-    #evidence-count { color:var(--muted); font-size:.82rem; }
-    #evidence-list { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:13px; }
-    .evidence-card { min-width:0; border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--surface); }
-    .card-topline, .tag-row, .event-link-title, .card-actions { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-    .card-topline { justify-content:space-between; margin-bottom:8px; }
-    .type-pill, .status-pill, .exhibit-id { display:inline-flex; align-items:center; border-radius:999px; padding:3px 8px; font-size:.69rem; font-weight:750; }
-    .type-pill { background:var(--accent-soft); color:var(--accent); }
-    .status-pill { border:1px solid currentColor; white-space:nowrap; }
-    .status-confirmed { color:var(--confirmed); }
-    .status-probable { color:var(--probable); }
-    .status-uncertain { color:var(--uncertain); }
-    .status-unsupported, .status-no_match { color:var(--unsupported); }
-    .exhibit-id { color:var(--muted); background:var(--page); }
-    .card-title { margin:0 0 6px; }
-    .card-summary { margin:0 0 10px; color:var(--muted); font-size:.88rem; }
-    .evidence-thumb { display:block; width:100%; max-height:240px; margin:8px 0 11px; border:1px solid var(--line); border-radius:8px; background:var(--page); object-fit:contain; cursor:zoom-in; }
-    .event-links { border-top:1px solid var(--line); padding-top:9px; }
-    .event-link { margin-top:8px; padding:9px; border-radius:8px; background:var(--page); }
-    .event-link:first-child { margin-top:0; }
-    .event-link-title { justify-content:space-between; }
-    .event-link-title strong { font-size:.83rem; }
-    .event-relationship { margin:7px 0 3px; font-size:.83rem; font-weight:650; }
-    .event-why { margin:0 0 4px; color:var(--muted); font-size:.8rem; }
-    .citation-details, .caveat-details, .source-files, .transcript-preface { margin-top:7px; color:var(--muted); font-size:.78rem; }
-    details > summary { cursor:pointer; font-weight:650; }
-    details ul { margin:7px 0 0; padding-left:20px; }
-    details li { margin:4px 0; overflow-wrap:anywhere; }
-    .text-button { margin:6px 0 0; padding:0; border:0; background:none; color:var(--accent); font-size:.78rem; font-weight:700; text-decoration:underline; }
-    .no-link-note { margin:4px 0; color:var(--muted); font-size:.8rem; }
-    .source-files ul { max-height:160px; overflow:auto; }
-    .source-link { color:var(--accent); overflow-wrap:anywhere; }
-    .card-actions { margin-top:12px; }
-    .empty-state { margin:20px 0; color:var(--muted); text-align:center; }
-    .explanation-note { margin:0 0 13px; padding:10px 13px; border-left:4px solid var(--accent); border-radius:0 8px 8px 0; background:var(--accent-soft); color:var(--ink); font-size:.84rem; }
-    .chat-shell { display:flex; flex-direction:column; height:min(74vh, 880px); min-height:500px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:var(--chat-bg); }
-    .chat-header { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding:12px 14px; background:#075e54; color:#fff; }
-    .chat-header h3 { margin:0; font-size:1rem; }
-    .chat-subtitle { color:rgba(255,255,255,.78); font-size:.75rem; }
-    .chat-controls { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .chat-controls input { width:min(280px, 58vw); min-height:38px; padding:0 11px; border:1px solid rgba(255,255,255,.28); border-radius:8px; background:#fff; color:#172126; font-size:.85rem; }
-    .right-label { font-size:.77rem; white-space:nowrap; }
-    .chat-focus-note { min-height:36px; padding:8px 12px; color:var(--muted); background:var(--surface); border-bottom:1px solid var(--line); font-size:.8rem; }
-    #chat-box { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:7px; padding:14px; background-color:var(--chat-bg); background-image:radial-gradient(rgba(112,101,87,.10) .75px, transparent .75px); background-size:18px 18px; }
-    .message { position:relative; max-width:min(82%, 650px); padding:8px 10px 7px; border-radius:9px; box-shadow:0 1px 1.5px rgba(0,0,0,.12); overflow-wrap:anywhere; }
-    .message.sent { align-self:flex-end; background:var(--sent); border-top-right-radius:2px; }
-    .message.received { align-self:flex-start; background:var(--received); border-top-left-radius:2px; }
-    .message.system-message { align-self:center; max-width:90%; padding:6px 12px; margin:3px 0; border-radius:9px; color:#58646a; background:var(--system); text-align:center; font-size:.78rem; }
-    .message.linked-highlight { box-shadow:0 0 0 3px #d09b21, 0 2px 7px rgba(0,0,0,.17); }
-    .message-sender { margin:0 0 3px; color:#087c9e; font-size:.76rem; font-weight:700; }
-    .message-text { white-space:pre-wrap; font-size:.93rem; line-height:1.42; }
-    .message-time { display:block; margin-top:4px; color:var(--muted); font-size:.67rem; text-align:right; }
-    .date-divider { position:sticky; top:4px; z-index:1; align-self:center; max-width:92%; margin:8px 0 5px; padding:6px 13px; border:1px solid rgba(98,112,117,.13); border-radius:999px; background:color-mix(in srgb, var(--surface) 94%, transparent); color:var(--muted); box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:.74rem; font-weight:650; line-height:1.2; text-align:center; backdrop-filter:blur(5px); }
-    .chat-image, .chat-video { display:block; max-width:100%; max-height:360px; margin-top:3px; border-radius:6px; }
-    .chat-image { cursor:zoom-in; object-fit:contain; }
-    audio { display:block; width:min(310px, 100%); height:40px; margin-top:3px; }
-    .file-link { display:inline-flex; align-items:center; gap:8px; max-width:100%; margin-top:3px; padding:9px 11px; border-radius:7px; background:rgba(0,0,0,.055); color:#087c9e; font-size:.84rem; font-weight:600; text-decoration:none; overflow-wrap:anywhere; }
-    .call-panel { display:grid; grid-template-columns:minmax(0, 1fr); gap:12px; }
-    .call-player-card, .transcript-card { border:1px solid var(--line); border-radius:11px; padding:14px; background:var(--surface); }
-    .call-player-controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-    .call-player-controls label { color:var(--muted); font-size:.83rem; font-weight:650; }
-    .call-player-controls select { max-width:min(100%, 510px); padding:7px 9px; border:1px solid var(--line); border-radius:7px; background:var(--surface); color:var(--ink); }
-    #call-audio { width:100%; height:44px; margin:6px 0; }
-    #call-playback-note, #transcript-status { color:var(--muted); font-size:.78rem; }
-    .call-links { display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:.8rem; }
-    .call-links a { color:var(--accent); }
-    #call-caveats { color:var(--muted); font-size:.78rem; padding-left:20px; }
-    .transcript-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    #transcript-search { width:min(310px, 100%); min-height:38px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
-    #transcript-lines { max-height:490px; overflow:auto; margin-top:10px; border:1px solid var(--line); border-radius:9px; padding:5px; }
-    .transcript-line { display:grid; grid-template-columns:72px minmax(0,1fr); gap:10px; width:100%; padding:8px 9px; border:0; border-radius:7px; background:transparent; color:var(--ink); text-align:left; cursor:pointer; }
-    .transcript-line:hover { background:var(--accent-soft); }
-    .transcript-line.active { background:var(--highlight); box-shadow:inset 3px 0 0 #a33353; }
-    .transcript-time { color:var(--accent); font-variant-numeric:tabular-nums; font-size:.8rem; }
-    .transcript-text { direction:rtl; text-align:right; font-size:.92rem; line-height:1.5; }
-    .transcript-cover { max-height:250px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font-family:inherit; font-size:.86rem; }
-    .timeline-notes { margin:12px 0 0; padding:10px 13px 10px 32px; border:1px solid var(--line); border-radius:9px; color:var(--muted); background:var(--surface); font-size:.78rem; }
-    .timeline-notes li { margin:4px 0; }
-    .footer { margin-top:17px; color:var(--muted); font-size:.77rem; }
-    .footer p { margin:6px 0; }
-    #load-status { margin:16px 0; padding:12px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--muted); }
-    #load-status.error { border-color:#c45d5d; color:#ad2e2e; }
-    #lightbox { position:fixed; inset:0; z-index:20; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(7,13,16,.94); cursor:zoom-out; }
-    #lightbox.open { display:flex; }
-    #lightbox-image { max-width:100%; max-height:100%; object-fit:contain; }
-    #lightbox-close { position:absolute; top:12px; right:14px; width:42px; height:42px; border:0; border-radius:50%; background:rgba(255,255,255,.14); color:#fff; font-size:25px; cursor:pointer; }
-    @media (max-width:760px) {
-      .page { padding:15px 12px 42px; }
-      .hero { gap:12px; }
-      .hero-actions { width:100%; justify-content:space-between; }
-      .timeline-node { width:175px; }
-      #evidence-list { grid-template-columns:1fr; }
-      .chat-shell { height:70vh; min-height:420px; }
-      .message { max-width:90%; }
-      .section-head { padding-left:13px; padding-right:13px; }
-      .timeline-track { padding-left:13px; }
-      .timeline-track::before { left:19px; right:19px; }
-    }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
-    body.site-locked > main, body.site-locked > #lightbox { display:none !important; }
-    .access-gate { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:var(--page); color:var(--ink); }
-    .access-gate[hidden] { display:none; }
-    .access-card { width:min(420px,100%); padding:28px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
-    .access-mark { display:grid; place-items:center; width:46px; height:46px; margin-bottom:15px; border-radius:14px; background:var(--accent); color:#fff; font-weight:800; }
-    .access-card h1 { font-size:1.55rem; }
-    .access-card p { color:var(--muted); font-size:.88rem; }
-    .access-card label { display:block; margin:16px 0 5px; font-size:.84rem; font-weight:700; }
-    .access-card input { width:100%; min-height:44px; padding:8px 11px; border:1px solid var(--line); border-radius:8px; background:var(--page); color:var(--ink); }
-    .access-card button { width:100%; min-height:44px; margin-top:12px; border:0; border-radius:8px; background:var(--accent); color:#fff; font:inherit; font-weight:750; cursor:pointer; }
-    .access-card .access-disclaimer { margin:18px 0 0; padding-top:12px; border-top:1px solid var(--line); font-size:.76rem; }
-    #access-error { min-height:1.3em; margin:7px 0 0; color:#b42318; font-size:.82rem; }
-  </style>
+  <title>HondaComp — عارض الأدلة</title>
+  <link rel="stylesheet" href="viewer.css" />
 </head>
-<body class="site-locked">
+<body class="site-locked" data-view="calls">
   <div id="access-gate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
     <section class="access-card">
       <div class="access-mark" aria-hidden="true">HC</div>
-      <h1 id="access-title">Evidence viewer</h1>
-      <p>Enter the password to continue to the complaint timeline.</p>
+      <h1 id="access-title">عارض الأدلة</h1>
+      <p>أدخل كلمة المرور للمتابعة إلى ملفات HondaComp.</p>
       <form id="access-form">
-        <label for="access-password">Password</label>
+        <label for="access-password">كلمة المرور</label>
         <input id="access-password" type="password" inputmode="numeric" autocomplete="current-password" required autofocus />
-        <button type="submit">Unlock viewer</button>
+        <button type="submit">فتح العارض</button>
         <p id="access-error" role="alert" aria-live="polite"></p>
       </form>
-      <p class="access-disclaimer">This browser-side prompt is not secure access control. Repository files may still be accessible directly.</p>
+      <p class="access-disclaimer">هذه البوابة حاجز عرض داخل المتصفح وليست حماية فعلية؛ يمكن الوصول إلى ملفات المستودع مباشرةً.</p>
     </section>
   </div>
-  <main class="page">
-    <header class="hero">
-      <div class="brand">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-row">
         <div class="brand-mark" aria-hidden="true">HC</div>
-        <div>
-          <h1>Honda complaint — evidence timeline</h1>
-          <div class="subtitle">Source-linked chronology · repository materials · read-only viewer</div>
+        <div class="brand-copy">
+          <h1>HondaComp</h1>
+          <p>مساحة مراجعة الأدلة — قراءة فقط</p>
         </div>
+        <div class="header-note"><span>جهة العرض في واتساب</span><strong dir="ltr">+20 10 90667899</strong></div>
       </div>
-      <div class="hero-actions">
-        <div class="perspective">WhatsApp right-side perspective: <strong>+20 10 90667899</strong></div>
-        <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle light and dark mode" title="Toggle theme">◐</button>
+      <div class="controls-row" id="controls-row">
+        <section id="player-frame" class="player-frame" aria-label="مشغل التسجيل" hidden>
+          <div class="player-meta"><span class="player-kicker">التسجيل المحدد</span><strong id="player-title">—</strong></div>
+          <audio id="persistent-audio" controls preload="metadata" aria-label="مشغل تسجيل المكالمات">المتصفح لا يدعم تشغيل الصوت.</audio>
+        </section>
+        <nav id="view-nav" class="view-nav" role="tablist" aria-label="أقسام العارض">
+          <button class="view-tab" id="tab-calls" role="tab" type="button" aria-selected="true" aria-controls="view-calls" data-view="calls">تسجيلات المكالمات</button>
+          <button class="view-tab" id="tab-whatsapp" role="tab" type="button" aria-selected="false" aria-controls="view-whatsapp" data-view="whatsapp">محادثات واتساب</button>
+          <button class="view-tab" id="tab-evidence" role="tab" type="button" aria-selected="false" aria-controls="view-evidence" data-view="evidence">أدلة أخرى</button>
+        </nav>
       </div>
-    </header>
-
-    <div id="privacy-warning" aria-live="polite"></div>
-    <div class="source-banner">
-      The timeline below summarizes allegations as stated in the supplied Arabic complaint PDF. It is not an independent finding. <a href="Non_WA_Media/%D8%A7%D9%84%D8%AA%D8%B3%D9%84%D8%B3%D9%84%20%D8%A7%D9%84%D8%B2%D9%85%D9%86%D9%8A.pdf" target="_blank" rel="noopener noreferrer">Open the original chronology PDF</a>.
     </div>
-    <noscript><div class="public-warning">This evidence viewer needs JavaScript and must be opened over HTTP/HTTPS so it can load the repository files. Opening the HTML directly as a local file or viewing the source-code page will not render the evidence.</div></noscript>
-    <div id="load-status" role="status">Loading the complaint timeline and evidence map… If this message remains, open the served page (not the source-code view) and check that its data files are available.</div>
-    <nav class="page-nav" aria-label="Main pages">
-      <a class="primary-button" href="#timeline-heading" aria-current="page">View complaint timeline</a>
-      <a class="secondary-button" href="chat.html">View all WhatsApp conversations</a>
-      <a class="secondary-button" href="documents.html">Explore Non-WA files</a>
-    </nav>
+  </header>
 
-    <section class="section-card" aria-labelledby="timeline-heading">
-      <div class="section-head">
-        <h2 id="timeline-heading">Honda complaint timeline</h2>
-        <div class="section-tools">
-          <button id="timeline-earlier" class="ghost-button" type="button" aria-label="Scroll to earlier milestones">← Earlier</button>
-          <button id="timeline-later" class="ghost-button" type="button" aria-label="Scroll to later milestones">Later →</button>
-          <button id="clear-event" class="ghost-button" type="button">Show all</button>
+  <main class="app-main">
+    <div id="load-status" class="status-banner" role="status">جارٍ تحميل الفهارس…</div>
+    <div id="update-status" class="update-status" role="status" aria-live="polite" hidden></div>
+
+    <section id="view-calls" class="view-panel" role="tabpanel" aria-labelledby="tab-calls">
+      <div class="section-intro">
+        <div><span class="eyebrow">المكالمات والتفريغ النصي</span><h2>سجل تسجيلات المكالمات</h2><p>اختر مكالمة لعرض ملخصها وتفريغها الموقّت. اضغط على أي مقطع للانتقال إلى موضعه في التسجيل.</p></div>
+        <span id="call-count" class="count-chip">—</span>
+      </div>
+      <div class="call-layout">
+        <aside class="call-history-card" aria-labelledby="call-history-title">
+          <div class="card-heading"><div><h3 id="call-history-title">سجل المكالمات</h3><p>الأحدث أولاً</p></div></div>
+          <div id="call-history" class="call-history" role="list"></div>
+        </aside>
+        <div class="call-main-column">
+          <section class="call-detail-card" aria-labelledby="selected-call-title">
+            <div class="call-title-row"><div><span class="eyebrow">المكالمة المحددة</span><h3 id="selected-call-title">جارٍ التحميل…</h3><p id="selected-call-date" class="call-date"></p></div><span id="selected-duration" class="duration-chip"></span></div>
+            <div id="selected-summary" class="call-summary" dir="rtl" lang="ar"></div>
+            <div class="call-actions">
+              <button id="start-call" class="button-primary" type="button">تشغيل التسجيل المحدد</button>
+              <button id="download-transcript" class="button-secondary" type="button" disabled>تنزيل التفريغ</button>
+              <button id="download-audio" class="button-secondary" type="button" disabled>تنزيل الصوت</button>
+              <button id="download-both" class="button-secondary" type="button" disabled>تنزيل الصوت والتفريغ معاً</button>
+              <span id="download-status" class="inline-status" role="status" aria-live="polite"></span>
+            </div>
+          </section>
+          <section class="transcript-card" aria-labelledby="transcript-title">
+            <div class="transcript-heading"><div><span class="eyebrow">النص الأصلي من ملفات المستودع</span><h3 id="transcript-title">التفريغ الموقّت</h3><p id="transcript-status" role="status">اختر مكالمة لعرض التفريغ.</p></div><label class="search-wrap"><span class="sr-only">ابحث في التفريغ</span><input id="transcript-search" type="search" placeholder="ابحث في التفريغ" autocomplete="off" /></label></div>
+            <div id="transcript-lines" class="transcript-lines" aria-live="off"></div>
+          </section>
+          <p class="disclosure-note">ملاحظة: التفريغات المقدمة آلية وقد تتضمن أخطاء في الكلمات أو إسناد المتحدثين؛ لم تُضف تسميات للمتحدثين من عند العارض.</p>
         </div>
       </div>
-      <p class="timeline-order-note">Date values display as DD/MM/YYYY and are ordered by the earliest date explicitly stated in the complaint. Multiple dates, ranges, approximate times, and open-ended periods are shown as such; same-day ordering is not inferred where the complaint gives no time.</p>
-      <div id="timeline-wrap" class="timeline-wrap"><div id="timeline-track" class="timeline-track"></div></div>
-      <div id="event-detail" class="event-detail" aria-live="polite"><p class="quiet">Loading milestones…</p></div>
     </section>
 
-    <nav class="tabs" role="tablist" aria-label="Evidence views">
-      <button class="tab-button" role="tab" data-tab="evidence" aria-selected="true" type="button">Evidence library<span>Filterable repository exhibits and source notes</span></button>
-      <button class="tab-button" role="tab" data-tab="calls" aria-selected="false" type="button">Call recordings<span>Original audio with timestamped supplied transcripts</span></button>
-    </nav>
-
-    <section id="view-evidence" class="view-panel" role="tabpanel" aria-label="Evidence library">
-      <div class="view-heading">
-        <div>
-          <h2>Evidence library</h2>
-          <p>Links are classified by how directly the item’s content/date corresponds to a complaint milestone.</p>
-        </div>
-        <span id="evidence-count" aria-live="polite"></span>
+    <section id="view-whatsapp" class="view-panel" role="tabpanel" aria-labelledby="tab-whatsapp" hidden>
+      <div class="section-intro">
+        <div><span class="eyebrow">أرشيف المحادثات</span><h2>محادثات واتساب</h2><p>تُحمّل الملفات مباشرةً من مجلد WhatsApp Chat، وتُجمع الرسائل بحسب اليوم كما يظهر في التصدير.</p></div>
+        <span id="chat-count" class="count-chip">—</span>
       </div>
-      <p class="explanation-note"><strong>How to read confidence:</strong> “Confirmed overlap” means a clear source-content/date correspondence, not that an allegation is proven. “Probable” means a meaningful but incomplete link. Unsupported or unreviewed material is labelled rather than inferred.</p>
-      <div id="evidence-filters" class="filter-row" aria-label="Filter evidence by type"></div>
-      <div id="evidence-list"></div>
-    </section>
-
-    <section id="view-calls" class="view-panel" role="tabpanel" aria-label="Call recordings" hidden>
-      <div class="view-heading">
-        <div>
-          <h2>Call recordings and supplied transcripts</h2>
-          <p>Transcript lines use elapsed-time marks from the text files and can seek the corresponding recording segment.</p>
-        </div>
-      </div>
-      <p class="explanation-note"><strong>Transcript limitation:</strong> both supplied Arabic transcripts describe themselves as automated and warn about transcription/speaker-attribution errors. The audio files were not independently verified against the text; no speaker labels have been invented.</p>
-      <div class="call-panel">
-        <div class="call-player-card">
-          <div class="call-player-controls">
-            <label for="call-select">Recording</label>
-            <select id="call-select" aria-label="Choose a call recording"></select>
-            <label for="playback-rate">Speed</label>
-            <select id="playback-rate" aria-label="Playback speed">
-              <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
-            </select>
+      <section class="chat-shell" aria-label="عارض محادثات واتساب">
+        <header class="chat-header">
+          <div class="chat-heading"><span class="chat-avatar" aria-hidden="true">و</span><div><h3 id="chat-title">محادثة واتساب</h3><p>الرسائل المرسلة على اليمين — توقيت التصدير المحلي للقاهرة</p></div></div>
+          <div class="chat-controls">
+            <label id="chat-picker-wrap" class="select-wrap" hidden><span class="sr-only">اختر ملف المحادثة</span><select id="chat-picker"></select></label>
+            <label class="search-wrap"><span class="sr-only">ابحث في الرسائل</span><input id="chat-search" type="search" placeholder="ابحث في الرسائل" autocomplete="off" /></label>
+            <span class="phone-label" dir="ltr">+20 10 90667899</span>
           </div>
-          <h3 id="call-title">Choose a recording</h3>
-          <audio id="call-audio" controls preload="none">Your browser does not support audio playback.</audio>
-          <div id="call-playback-note">Use the audio controls or select a transcript segment below to seek.</div>
-          <div class="call-links"><a id="call-source-link" href="#" target="_blank" rel="noopener noreferrer">Open / download original audio</a><a id="transcript-source-link" href="#" target="_blank" rel="noopener noreferrer">Open supplied transcript text</a></div>
-          <ul id="call-caveats"></ul>
-        </div>
-        <div class="transcript-card">
-          <div class="transcript-head">
-            <div><h3>Timestamped transcript</h3><div id="transcript-status" role="status">Choose a recording to load its transcript.</div></div>
-            <input id="transcript-search" type="search" placeholder="Find words in transcript" aria-label="Search current transcript" autocomplete="off" />
-          </div>
-          <div id="transcript-summary"></div>
-          <div id="transcript-lines" aria-live="off"></div>
-        </div>
+        </header>
+        <div id="chat-info" class="chat-info" aria-live="polite">كل الرسائل ظاهرة. البحث يرشّح محتوى المحادثة الحالية.</div>
+        <div id="chat-box" class="chat-box" aria-label="رسائل المحادثة" aria-live="polite"></div>
+      </section>
+      <p class="disclosure-note">أوقات التصدير لا تتضمن منطقة زمنية للمصدر؛ لذلك تُعرض القيم كما هي على أنها توقيت محلي للقاهرة. الوسائط المرتبطة تُفتح من مجلد WhatsApp Chat الأصلي.</p>
+    </section>
+
+    <section id="view-evidence" class="view-panel" role="tabpanel" aria-labelledby="tab-evidence" hidden>
+      <div class="section-intro">
+        <div><span class="eyebrow">المرفقات والوثائق</span><h2>مستكشف الأدلة الأخرى</h2><p>استعراض الملفات والمجلدات في Non_WA_Media مع معاينة الأنواع المدعومة.</p></div>
+        <span id="file-count" class="count-chip">—</span>
       </div>
+      <section class="explorer-card">
+        <div class="explorer-toolbar">
+          <label class="search-wrap"><span class="sr-only">ابحث في الملفات</span><input id="file-search" type="search" placeholder="ابحث باسم الملف أو المجلد" autocomplete="off" /></label>
+          <div id="file-filters" class="filter-row" aria-label="تصفية حسب نوع الملف"></div>
+        </div>
+        <div class="explorer-body">
+          <aside class="folder-sidebar" aria-label="مجلدات الأدلة"><h3>المجلدات</h3><div id="folder-tree"></div></aside>
+          <div class="files-pane"><div id="active-folder" class="active-folder"></div><div id="file-grid" class="file-grid" aria-live="polite"></div></div>
+        </div>
+      </section>
+      <p class="disclosure-note">تُنشأ الفهارس عند بناء الموقع من محتويات مجلدات المستودع؛ قد يلزم تحديث صفحة المتصفح بعد اكتمال نشر تغيير جديد.</p>
     </section>
 
-    <section class="section-card" aria-labelledby="notes-heading">
-      <div class="section-head"><h2 id="notes-heading">Source and coverage notes</h2></div>
-      <ul id="timeline-notes" class="timeline-notes"></ul>
-    </section>
-
-    <footer class="footer">
-      <p>The separate WhatsApp page preserves Cairo-local clock times and pill-shaped date dividers. Because the export has no source timezone, exported values are treated as Cairo-local wall-clock times.</p>
-      <p>Evidence summaries are navigation aids, not legal findings. Original files remain unchanged. Audio-note messages in the WhatsApp export have not been listened to or transcribed for this map.</p>
-    </footer>
+    <footer class="site-footer"><span>HondaComp · عارض ثابت للقراءة فقط</span><span>تحديث الفهارس آلي عند نشر تغييرات المستودع</span></footer>
   </main>
 
-  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
-    <button id="lightbox-close" type="button" aria-label="Close image preview">×</button>
-    <img id="lightbox-image" alt="Full-size evidence image" />
-  </div>
-  <script src="access-gate.js" defer data-page-script="app.js"></script>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة" hidden><button id="lightbox-close" type="button" aria-label="إغلاق المعاينة">×</button><img id="lightbox-image" alt="معاينة الصورة بالحجم الكامل" /></div>
+  <script src="chat.js" defer></script>
+  <script src="documents.js" defer></script>
+  <script src="access-gate.js" defer data-page-script="viewer.js"></script>
 </body>
 </html>

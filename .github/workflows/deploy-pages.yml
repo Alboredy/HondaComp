@@ -1,0 +1,68 @@
+name: Build and deploy evidence viewer
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Site Configuration/**'
+      - 'call recordings/**'
+      - 'WhatsApp Chat/**'
+      - 'Non_WA_Media/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Generate file inventories
+        run: python3 'Site Configuration/build-manifests.py'
+
+      - name: Assemble site at Pages root
+        run: |
+          mkdir -p _site
+          cp 'Site Configuration/index.html' _site/index.html
+          cp 'Site Configuration/chat.html' _site/chat.html
+          cp 'Site Configuration/documents.html' _site/documents.html
+          cp 'Site Configuration/access-gate.js' _site/access-gate.js
+          cp 'Site Configuration/viewer.css' _site/viewer.css
+          cp 'Site Configuration/viewer.js' _site/viewer.js
+          cp 'Site Configuration/chat.js' _site/chat.js
+          cp 'Site Configuration/documents.js' _site/documents.js
+          cp 'Site Configuration/call-recordings.json' _site/call-recordings.json
+          cp 'Site Configuration/whatsapp-files.json' _site/whatsapp-files.json
+          cp 'Site Configuration/non-wa-files.json' _site/non-wa-files.json
+          cp -R 'call recordings' 'WhatsApp Chat' 'Non_WA_Media' _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages artifact
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

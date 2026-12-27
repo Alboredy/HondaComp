@@ -1,7 +1,7 @@
 'use strict';
 
 (() => {
-  const PAGE_SCRIPTS = new Set(['app.js', 'chat.js', 'documents.js']);
+  const PAGE_SCRIPTS = new Set(['app.js', 'chat.js', 'documents.js', 'viewer.js']);
   const scriptTag = document.currentScript;
   const pageScript = scriptTag && scriptTag.dataset.pageScript;
   const gate = document.getElementById('access-gate');
@@ -17,7 +17,7 @@
     const page = document.createElement('script');
     page.src = pageScript;
     page.onerror = () => {
-      error.textContent = 'The page could not load its content script. Refresh and try again.';
+      error.textContent = 'تعذّر تحميل محتوى العارض. حدّث الصفحة وحاول مرة أخرى.';
       gate.hidden = false;
       document.body.classList.add('site-locked');
     };
@@ -42,7 +42,7 @@
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (input.value.trim() !== PASSWORD) {
-      error.textContent = 'That password was not accepted. Please try again.';
+      error.textContent = 'كلمة المرور غير صحيحة. حاول مرة أخرى.';
       input.select();
       return;
     }
