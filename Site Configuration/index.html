@@ -7,15 +7,15 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1 1%22%3E%3C/svg%3E" />
   <meta name="description" content="عارض عربي لمراجعة تسجيلات المكالمات ومحادثات واتساب وبقية المستندات والأدلة." />
   <meta name="robots" content="noindex,nofollow" />
-  <title>HondaComp — عارض الأدلة</title>
+  <title>عارض الأدلة</title>
   <link rel="stylesheet" href="viewer.css" />
 </head>
 <body class="site-locked" data-view="calls">
   <div id="access-gate" class="access-gate" role="dialog" aria-modal="true" aria-labelledby="access-title">
     <section class="access-card">
-      <div class="access-mark" aria-hidden="true">HC</div>
+      <div class="access-mark" aria-hidden="true">دليل</div>
       <h1 id="access-title">عارض الأدلة</h1>
-      <p>أدخل كلمة المرور للمتابعة إلى ملفات HondaComp.</p>
+      <p>أدخل كلمة المرور للمتابعة إلى الأدلة المعتمدة للمراجعة.</p>
       <form id="access-form">
         <label for="access-password">كلمة المرور</label>
         <input id="access-password" type="password" inputmode="numeric" autocomplete="current-password" required autofocus />
@@ -28,14 +28,6 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-row">
-        <div class="brand-mark" aria-hidden="true">HC</div>
-        <div class="brand-copy">
-          <h1>HondaComp</h1>
-          <p>مساحة مراجعة الأدلة — قراءة فقط</p>
-        </div>
-        <div class="header-note"><span>جهة العرض في واتساب</span><strong dir="ltr">+20 10 90667899</strong></div>
-      </div>
       <div class="controls-row" id="controls-row">
         <section id="player-frame" class="player-frame" aria-label="مشغل التسجيل" hidden>
           <div class="player-meta"><span class="player-kicker">التسجيل المحدد</span><strong id="player-title">—</strong></div>
@@ -53,6 +45,36 @@
   <main class="app-main">
     <div id="load-status" class="status-banner" role="status">جارٍ تحميل الفهارس…</div>
     <div id="update-status" class="update-status" role="status" aria-live="polite" hidden></div>
+
+    <section class="evidence-review" aria-labelledby="evidence-review-title">
+      <div class="section-intro evidence-review-heading">
+        <div><span class="eyebrow">مستندات المراجعة</span><h2 id="evidence-review-title">مساحة مراجعة الأدلة، قراءة فقط</h2></div>
+      </div>
+      <div class="evidence-table-wrap">
+        <table class="evidence-table">
+          <thead>
+            <tr><th>تاريخ ووقت الاتصال</th><th>الطابع الزمني</th><th>نوع الدليل</th><th>الاقتباس العربي الدقيق</th><th>وصف مختصر بالعربية</th></tr>
+          </thead>
+          <tbody>
+            <tr class="evidence-row" tabindex="0" data-call="20260922_142111" data-start="302.4" data-end="309.3"><td>2026-09-22 14:21:11</td><td dir="ltr">[05:02.4 - 05:09.3]</td><td>تفريغ مكالمة</td><td>«بس أنا مش نصيحتي ليك إن إنت ت-ت-تحط آآآ أو تركب موتوسيكل مليان آآآ مليان الإضافات دلوقتي. بالنسبة إن إنت جديد في السواقة فـ كل الـ الإضافات بتقل الموتوسيكل.»</td><td>التشكيك في ملاءمة كثافة الإضافات وخبرة المشتري باعتباره مبتدئًا في القيادة.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260922_212013" data-start="169.0" data-end="171.6"><td>2026-09-22 21:20:13</td><td dir="ltr">[02:49.0 - 02:51.6]</td><td>تفريغ مكالمة</td><td>«احنا م-مخلصين الـ الدراجة النارية يعتبر بكام؟ آآآ متين وستين.»</td><td>تأكيد الاتفاق المبدئي على سعر إجمالي قدره ٢٦٠ ألف جنيه للدراجة.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260922_212013" data-start="357.6" data-end="359.5"><td>2026-09-22 21:20:13</td><td dir="ltr">[05:57.6 - 05:59.5]</td><td>تفريغ مكالمة</td><td>«لو نتقابل النهاردة مثلًا تسير عربون مثلًا على الأقل عشر تلاف جنيه بحيث إن الموتوسيكل كده يبقى ما يطلعش.»</td><td>طلب/طرح عربون لا يقل عن ١٠ آلاف جنيه مقابل إيقاف الإعلان وحجز الدراجة.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260924_205031" data-start="17.3" data-end="25.1"><td>2026-09-24 20:50:31</td><td dir="ltr">[00:17.3 - 00:25.1]</td><td>تفريغ مكالمة</td><td>«ولو مش سعداوي، فيه واحد عندك اسمه محمد أنور، ده راجل محترم جدًا برضو.»</td><td>طرح اسم بديل لسعداوي في ضهر تشيل آوت، بينما تمسك المشتري بفحص سعداوي.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260926_131538" data-start="26.1" data-end="38.0"><td>2026-09-26 13:15:38</td><td dir="ltr">[00:26.1 - 00:38.0]</td><td>تفريغ مكالمة</td><td>«بس ال-ال-ال-إنت، إنت متخيل الرقم اللي إنت هتدفعه في الكشف ده؟ آآآ، آه. أنا شايف إن غالي جدًا.»</td><td>التشكيك في جدوى/ارتفاع تكلفة الكشف لدى مركز سعداوي واعتبارها مبالغًا فيها مقارنة بما يراه المشتري كافيًا.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260926_155415" data-start="32.0" data-end="36.1"><td>2026-09-26 15:54:15</td><td dir="ltr">[00:32.0 - 00:36.1]</td><td>تفريغ مكالمة</td><td>«اسمه ذا دكتور في المعادي، حسين السيد.»</td><td>طرح بدائل لفحص سعداوي (حسين السيد، ومكان آخر مقابل دجلة، وأحمد هوندا، وبايك بيل في المقطم) بسبب طول الانتظار.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260927_164059" data-start="13.0" data-end="17.1"><td>2026-09-27 16:40:59</td><td dir="ltr">[00:13.0 - 00:17.1]</td><td>تفريغ مكالمة</td><td>«نتوكل على الله نروح لـ-لـ دكتور، حسين سعيد.»</td><td>الانتقال الفعلي عن سعداوي والاتفاق على الكشف لدى حسين سعيد مقابل ٧ آلاف جنيه مع محاولة تخفيضها.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260927_180925" data-start="169.1" data-end="175.2"><td>2026-09-27 18:09:25</td><td dir="ltr">[02:49.1 - 02:55.2]</td><td>تفريغ مكالمة</td><td>«لا هو الـ الـ الـ السكرينة مش موجودة. فاهم؟ مم. الـ آآآ الـ مسند الظهر هشوفلك واحد بس مش أكيد.»</td><td>نقاش حول غياب الاسكرينة (بعد انكسارها) وعدم ضمان توفير مسند الظهر، وما إذا كان يترتب على ذلك خصم من السعر.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260928_163955" data-start="134.5" data-end="145.5"><td>2026-09-28 16:39:55</td><td dir="ltr">[02:14.5 - 02:25.5]</td><td>تفريغ مكالمة</td><td>«هقولك يا محمود على حاجة، أنا معنديش مشكلة، المشكلة عندك. أنت، أنت اللي، أنت اللي مؤجل في البيع، مش أنا اللي مؤجل في البيع، صح؟»</td><td>الاعتراض على رواية التأخير والجدول الزمني للفحص وتحميل المشتري مسؤولية التعطيل.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260928_163955" data-start="533.5" data-end="536.0"><td>2026-09-28 16:39:55</td><td dir="ltr">[08:53.5 - 08:56.0]</td><td>تفريغ مكالمة</td><td>«لا ما هو مفيش حد بيدي حد موتسيكل يجري ويسوق بيه من غير أي حاجة. إزاي يعني تاخد موتسيكل وتجري بيه.»</td><td>التشكيك في توقعات تجربة القيادة وتصويرها بأنها غير واقعية ومخالفة لأعراف السوق.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20260928_163955" data-start="1403.6" data-end="1405.7"><td>2026-09-28 16:39:55</td><td dir="ltr">[23:23.6 - 23:25.7]</td><td>تفريغ مكالمة</td><td>«هديك ال 10 آلاف جنيه بس.»</td><td>تأكيد البائع أنه سيعيد مبلغ الـ ١٠ آلاف جنيه (العربون) بعد بيع الدراجة أو عند توفر المال.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-call="20261126_174259" data-start="26.1" data-end="33.5"><td>2026-11-26 17:42:59</td><td dir="ltr">[00:26.1 - 00:33.5]</td><td>تفريغ مكالمة</td><td>«هو قال لي بإن، آا، هو توصل معاك لـ، آا، لحل وسط، إن، آا، إن حـ– إن بإذن الله هتحول لي، آا، خمستلاف في خلال أسبوع لـ، آا، لعشر تيام. لما الـ الدراجة النارية يتباع خمستلاف.»</td><td>الإشارة إلى حل وسط بتحويل ٥٬٠٠٠ جنيه خلال أسبوع إلى عشرة أيام (أو فور بيع الدراجة) عبر وساطة الأستاذ سالم.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-chat-date="2026-09-23" data-chat-time="20:57" data-chat-match="عرفت موعد الفحص هيكون امتى؟"><td>2026-09-23 to 2026-09-27</td><td dir="ltr">غير متاح</td><td>محادثة واتساب</td><td>«عرفت موعد الفحص هيكون امتى؟» / «ممكن رقم الشاسيه، محتاجه للحجز» / «يلا بينا خلينا نتقابل في شيل اوت الي على طريق السخنة»</td><td>متابعة حجز الفحص وطلب رقم الشاسيه وتبادل المرفقات والبدائل بين ٢٣ و٢٧ سبتمبر دون تأكيد كتابي نهائي لمركز الفحص.</td></tr>
+            <tr class="evidence-row" tabindex="0" data-chat-date="2026-11-01" data-chat-time="00:25" data-chat-match="وعشان نوصل لحل"><td>2026-11-01 00:25:00</td><td dir="ltr">غير متاح</td><td>محادثة واتساب</td><td>«وعشان نوصل لحل: بما إن السيولة صعبة، يبقى الحل العملي نقسم الـ 10,000 على دفعتين بجدول زمني قريب جداً (نصف المبلغ دلوقتي والباقي خلال أسبوعين) او تديني معاد محدد تضمن فيه ان المبلغ كله يكون متاح»</td><td>عرض مقترح لتقسيم رد الـ ١٠٬٠٠٠ جنيه على دفعتين أو تحديد موعد ثابت غير مرتبط ببيع الدراجة (ورد البائع نصيًا: «الكلام ده كلو غلط»).</td></tr>
+            <tr class="evidence-row" tabindex="0" data-chat-date="2026-12-06" data-chat-time="18:22" data-chat-match="بتابع معاك من آخر مرة اتكلمنا"><td>2026-12-06 18:22:00</td><td dir="ltr">غير متاح</td><td>محادثة واتساب</td><td>«مساء الخير يا مصطفى، بتابع معاك من آخر مرة اتكلمنا، كنا متفقين على يوم ٦ يكون يوم التحويل ان شاء الله»</td><td>متابعة المشتري في ٦ ديسمبر للتذكير بالموعد المتفق عليه للتحويل دون وجود تأكيد كتابي من البائع في التصدير.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
     <section id="view-calls" class="view-panel" role="tabpanel" aria-labelledby="tab-calls">
       <div class="section-intro">
@@ -123,7 +145,7 @@
       <p class="disclosure-note">تُنشأ الفهارس عند بناء الموقع من محتويات مجلدات المستودع؛ قد يلزم تحديث صفحة المتصفح بعد اكتمال نشر تغيير جديد.</p>
     </section>
 
-    <footer class="site-footer"><span>HondaComp · عارض ثابت للقراءة فقط</span><span>تحديث الفهارس آلي عند نشر تغييرات المستودع</span></footer>
+    <footer class="site-footer"><span>عارض ثابت للقراءة فقط</span><span>تحديث الفهارس آلي عند نشر تغييرات المستودع</span></footer>
   </main>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة" hidden><button id="lightbox-close" type="button" aria-label="إغلاق المعاينة">×</button><img id="lightbox-image" alt="معاينة الصورة بالحجم الكامل" /></div>

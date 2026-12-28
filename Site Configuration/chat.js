@@ -116,7 +116,8 @@
     const fragment = document.createDocumentFragment();
     let priorDate = '';
     let visible = 0;
-    for (const item of state.messages) {
+    for (let messageIndex = 0; messageIndex < state.messages.length; messageIndex += 1) {
+      const item = state.messages[messageIndex];
       const searchable = `${item.content} ${item.sender || ''}`.toLocaleLowerCase();
       if (query && !searchable.includes(query)) continue;
       visible += 1;
@@ -128,6 +129,7 @@
       }
       const sent = item.type === 'message' && isRightSide(item.sender);
       const bubble = make('article', `message ${item.type === 'system' ? 'system-message' : sent ? 'sent' : 'received'}`);
+      bubble.dataset.messageIndex = String(messageIndex);
       bubble.dir = 'auto';
       if (item.type === 'system') bubble.textContent = item.content;
       else {
@@ -142,6 +144,39 @@
     $('#chat-count').textContent = `${new Intl.NumberFormat('ar-EG').format(visible)} رسالة`;
     $('#chat-info').textContent = `${new Intl.NumberFormat('ar-EG').format(visible)} من ${new Intl.NumberFormat('ar-EG').format(state.messages.length)} رسالة — رسائل ${phone} تظهر على اليمين.`;
     host.scrollTop = host.scrollHeight;
+  }
+
+  function openMessage(date, time, match) {
+    state.query = '';
+    render();
+    const wantedDate = String(date).split('-');
+    let wantedKey = date;
+    if (wantedDate.length === 3) {
+      wantedKey = `${wantedDate[0]}-${wantedDate[1]}-${wantedDate[2]}`;
+    }
+    const normalizedMatch = normalizeText(match);
+    let messageIndex = state.messages.findIndex(item => {
+      const stamp = timestampParts(item.time);
+      const content = normalizeText(item.content);
+      const rawTime = item.time.match(/,\s(\d{1,2}:\d{2}(?::\d{2})?(?:\s?[APap][Mm])?)$/);
+      const rawClock = rawTime ? rawTime[1].replace(/\s?[APap][Mm]$/, '') : '';
+      return stamp.dateKey === wantedKey &&
+        (!time || rawClock === time || stamp.timeLabel.replace(/\D/g, '') === time.replace(/\D/g, '') ||
+          stamp.timeLabel === time) &&
+        (!normalizedMatch || content.includes(normalizedMatch));
+    });
+    if (messageIndex < 0) {
+      messageIndex = state.messages.findIndex(item =>
+        timestampParts(item.time).dateKey === wantedKey &&
+        normalizeText(item.content).includes(normalizedMatch));
+    }
+    if (messageIndex < 0) return;
+    requestAnimationFrame(() => {
+      const bubble = $(`.message[data-message-index="${messageIndex}"]`, $('#chat-box'));
+      if (!bubble) return;
+      bubble.classList.add('evidence-highlight');
+      bubble.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    });
   }
 
   async function choose(path) {
@@ -190,5 +225,5 @@
     return update(manifest);
   }
 
-  window.HondaChat = { init, update };
+  window.HondaChat = { init, update, openMessage };
 })();

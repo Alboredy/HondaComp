@@ -60,6 +60,16 @@ a { color: var(--navy); }
 .update-status { border-color: var(--seafoam); color: var(--ink); }
 .view-panel { animation: enter .22s ease both; }
 .view-panel[hidden] { display: none; }
+.evidence-review { margin-bottom: 20px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-raised); box-shadow: var(--shadow); }
+.evidence-review-heading { margin: 0 0 10px; }
+.evidence-table-wrap { overflow: auto; max-height: 430px; border: 1px solid var(--line); border-radius: 10px; }
+.evidence-table { width: 100%; border-collapse: collapse; min-width: 980px; table-layout: fixed; }
+.evidence-table th, .evidence-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); border-inline-end: 1px solid rgba(184,197,206,.55); text-align: right; vertical-align: top; font-size: .78rem; line-height: 1.55; }
+.evidence-table th { position: sticky; top: 0; z-index: 2; background: var(--navy); color: #fff; font-size: .76rem; }
+.evidence-table th:nth-child(1) { width: 150px; }.evidence-table th:nth-child(2) { width: 125px; }.evidence-table th:nth-child(3) { width: 110px; }.evidence-table th:nth-child(4) { width: 38%; }.evidence-table th:nth-child(5) { width: 27%; }
+.evidence-row { cursor: pointer; transition: background .14s ease; }
+.evidence-row:nth-child(even) { background: #F5F7F8; }
+.evidence-row:hover, .evidence-row:focus { background: #DDEAE8; outline: none; }
 @keyframes enter { from { opacity: .65; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 .section-intro { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 4px 0 17px; }
 .section-intro h2 { margin: 2px 0 3px; color: var(--navy); font-size: clamp(1.35rem, 2.5vw, 1.82rem); line-height: 1.25; }
@@ -131,6 +141,7 @@ a { color: var(--navy); }
 .message audio { display: block; width: min(310px, 100%); height: 40px; margin-top: 3px; }
 .message .file-link { display: inline-flex; align-items: center; max-width: 100%; margin-top: 3px; padding: 9px 11px; border-radius: 7px; background: rgba(0,0,0,.055); color: #087C9E; font-size: .83rem; font-weight: 620; text-decoration: none; overflow-wrap: anywhere; }
 .chat-empty { margin: auto; padding: 20px; color: var(--muted); text-align: center; }
+.message.evidence-highlight { outline: 3px solid #F4C95D; outline-offset: 3px; box-shadow: 0 0 0 5px rgba(244,201,93,.28); }
 
 .explorer-card { overflow: hidden; }
 .explorer-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px; border-bottom: 1px solid var(--line); background: var(--pebble); }

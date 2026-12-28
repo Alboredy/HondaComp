@@ -318,8 +318,52 @@
     });
   }
 
+  async function openCallEvidence(callId, start) {
+    setView('calls');
+    await selectCall(callId);
+    const call = getCall(callId);
+    if (!call) return;
+    loadAudioSource(call);
+    const seekToEvidence = () => {
+      if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(Number(start), audio.duration);
+      else audio.currentTime = Number(start);
+    };
+    if (audio.readyState >= 1) seekToEvidence();
+    else audio.addEventListener('loadedmetadata', seekToEvidence, { once: true });
+    audio.addEventListener('canplay', seekToEvidence, { once: true });
+    setTimeout(seekToEvidence, 500);
+    setTimeout(seekToEvidence, 1500);
+    playerFrame.hidden = false;
+    $('#player-title').textContent = call.audioName;
+    updatePlayerLayout();
+    const targetLine = state.transcriptLines.findIndex(line => Number(start) >= line.start && Number(start) <= line.end);
+    if (targetLine >= 0) setActiveLine(targetLine);
+    $('#view-calls').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  async function openChatEvidence(date, time, match) {
+    setView('whatsapp');
+    await window.HondaChat.openMessage(date, time, match);
+  }
+
+  function bindEvidenceReview() {
+    $$('.evidence-row').forEach(row => {
+      const open = () => {
+        if (row.dataset.call) openCallEvidence(row.dataset.call, row.dataset.start);
+        if (row.dataset.chatDate) openChatEvidence(row.dataset.chatDate, row.dataset.chatTime, row.dataset.chatMatch);
+      };
+      row.addEventListener('click', open);
+      row.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
   async function init() {
-    bindNavigation(); bindCallActions();
+    bindNavigation(); bindCallActions(); bindEvidenceReview();
     const requested = location.hash.slice(1);
     setView(['calls', 'whatsapp', 'evidence'].includes(requested) ? requested : 'calls');
     try {
